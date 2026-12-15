@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钱东中学科技社 | Innovation & Technology Club</title>
+<link rel="stylesheet" href="style.css?v=8">
+<!-- 原站外链 Google Fonts（字体服务在本机网络不可达，离线镜像已移除以避免阻塞渲染；回退字体见 style.css） -->
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-icon">◆</span>
+      <span class="logo-text">钱东中学<span class="logo-highlight">科技社</span></span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#hero" class="nav-link active">首页</a></li>
+      <li><a href="#about" class="nav-link">关于我们</a></li>
+      <li><a href="#activities" class="nav-link">社团活动</a></li>
+      <li><a href="#members" class="nav-link">社团成员</a></li>
+      <li><a href="#join" class="nav-link join-btn">加入我们</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>INNOVATION · CREATION · FUTURE</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">探索科技</span>
+      <span class="title-gradient">无限可能</span>
+    </h1>
+    <p class="hero-subtitle">
+      我们是学校最具创造力的科技社团，汇聚热爱编程、机器人、无人机、人工智能的同路人。
+      在这里，你将把想象变为现实。
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn btn-primary">
+        <span>立即加入</span>
+        <span class="btn-arrow">→</span>
+      </a>
+      <a href="#about" class="btn btn-secondary">了解更多</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" data-target="80">0</div>
+        <div class="stat-label">社团成员累计</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">完成项目累计</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">获奖次数累计</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="6">0</div>
+        <div class="stat-label">成立年限</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL DOWN 向下滑动</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-header">
+    <div class="section-tag">01 / ABOUT US</div>
+    <h2 class="section-title">关于<span class="text-glow">科技社</span></h2>
+    <p class="section-desc">我们不仅仅是一个社团，更是梦想启航的地方</p>
+  </div>
+  <div class="about-container">
+    <div class="about-image">
+      <div class="image-box">
+        <img src="images/about.jpg" alt="社团合影" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="about-content">
+      <h3 class="about-heading">用代码创造未来，用硬件连接世界</h3>
+      <p class="about-text">
+        科技社成立于2020年，是学校最具活力的学术科技类社团之一。我们致力于为对科技创新充满热情的同学提供一个交流、学习和实践的平台。
+      </p>
+      <p class="about-text">
+        从机器人搭建到编写程序，从人工智能到无人机操控，我们鼓励每一位成员大胆尝试、勇于创新。在这里，你不仅能学到前沿技术，更能结识一群志同道合的伙伴。
+      </p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">💻</div>
+          <div class="feature-info">
+            <h4>编程开发</h4>
+            <p>Python / Web / App 全栈技能</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-info">
+            <h4>机器人技术</h4>
+            <p>Arduino / 智能车 / 机械臂</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚁</div>
+          <div class="feature-info">
+            <h4>无人机技术</h4>
+            <p>飞行操控</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🧠</div>
+          <div class="feature-info">
+            <h4>AI 人工智能</h4>
+            <p>机器学习 / 深度学习实战</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="activities" id="activities">
+  <div class="section-header">
+    <div class="section-tag">02 / ACTIVITIES</div>
+    <h2 class="section-title">社团<span class="text-glow">活动</span></h2>
+    <p class="section-desc">丰富多彩的活动，让学习变得有趣</p>
+  </div>
+  <div class="activities-grid">
+    <div class="activity-card" data-delay="0">
+      <div class="card-image">
+        <img src="images/activity-1.jpg" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">WORKSHOP</div>
+        <h3>技术工作坊</h3>
+        <p>每周定期举办编程、电子电路、3D建模等实用技能培训，由资深成员带领学习。</p>
+      </div>
+    </div>
+    <div class="activity-card" data-delay="100">
+      <div class="card-image">
+        <img src="images/activity-2.jpg" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">DRONE</div>
+        <h3>无人机培训</h3>
+        <p>系统学习无人机飞行操控，体验翱翔天空的乐趣。</p>
+      </div>
+    </div>
+    <div class="activity-card" data-delay="200">
+      <div class="card-image">
+        <img src="images/activity-3.jpg" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">ATC</div>
+        <h3>ATC 机器人竞赛</h3>
+        <p>参加学校举办的科技比赛、广东省 ATC 机器人比赛与世界机器人 WRC 比赛，以赛促学提升实战能力。</p>
+      </div>
+    </div>
+    <div class="activity-card" data-delay="300">
+      <div class="card-image">
+        <img src="images/activity-4.jpg" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">SHARING</div>
+        <h3>技术分享会</h3>
+        <p>邀请学长学姐分享前沿技术与职业发展经验，拓宽视野。</p>
+      </div>
+    </div>
+    <div class="activity-card" data-delay="400">
+      <div class="card-image">
+        <img src="images/activity-5.jpg" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">PROJECT</div>
+        <h3>项目实战</h3>
+        <p>承接校内外真实项目，在实践中锻炼团队协作和工程化能力。</p>
+      </div>
+    </div>
+    <div class="activity-card" data-delay="500">
+      <div class="card-image">
+        <img src="images/activity-6.png" alt="活动照片" onerror="this.style.display='none'">
+      </div>
+      <div class="card-content">
+        <div class="card-tag">EXHIBITION</div>
+        <h3>成果展示</h3>
+        <p>学期末举办科技成果展，对外展示社团优秀项目和成员创意作品。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="members" id="members">
+  <div class="section-header">
+    <div class="section-tag">03 / CORE MEMBERS</div>
+    <h2 class="section-title">核心<span class="text-glow">成员</span></h2>
+    <p class="section-desc">认识我们的团队，他们是社团的灵魂</p>
+  </div>
+  <div class="members-grid">
+    <div class="member-card" data-delay="0">
+      <div class="member-avatar">
+        <img src="images/member-1.jpg" alt="罗俊淋" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="avatar-placeholder" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+          <circle cx="50" cy="38" r="18" fill="currentColor"/>
+          <path d="M20 92 C20 68 34 60 50 60 C66 60 80 68 80 92 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="member-info">
+        <h3>罗俊淋</h3>
+        <div class="member-role">社长 / Founder</div>
+        <p>球型无人机 | 机器人 · 搭建</p>
+      </div>
+    </div>
+    <div class="member-card" data-delay="100">
+      <div class="member-avatar">
+        <img src="images/member-2.jpg" alt="江俊锐" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="avatar-placeholder" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+          <circle cx="50" cy="38" r="18" fill="currentColor"/>
+          <path d="M20 92 C20 68 34 60 50 60 C66 60 80 68 80 92 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="member-info">
+        <h3>江俊锐</h3>
+        <div class="member-role">副社长 / Vice President</div>
+        <p>球型无人机 | 机器人 · 前端开发</p>
+      </div>
+    </div>
+    <div class="member-card tech-minister-card" data-delay="200">
+      <div class="member-info">
+        <div class="member-role tech-minister-role">技术部部长</div>
+        <h3>罗俊淋 &amp; 江俊锐</h3>
+        <p>机器人 · 无人机技术 | Arduino · STM32</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header sub-header" style="margin-top: 100px;">
+    <div class="section-tag">04 / GROUP MEMBERS</div>
+    <h2 class="section-title">社团<span class="text-glow">成员</span></h2>
+    <p class="section-desc">同样热爱科技的伙伴们</p>
+  </div>
+  <div class="group-members">
+    <div class="group-member-card" data-index="1" data-name="钟汉杰"><span>钟汉杰</span></div>
+    <div class="group-member-card" data-index="2" data-name="吴涵欣"><span>吴涵欣</span></div>
+    <div class="group-member-card" data-index="3" data-name="林佳琪"><span>林佳琪</span></div>
+    <div class="group-member-card" data-index="4" data-name="吴凌志"><span>吴凌志</span></div>
+    <div class="group-member-card" data-index="5" data-name="黄家仪"><span>黄家仪</span></div>
+    <div class="group-member-card" data-index="6" data-name="吴佳翼"><span>吴佳翼</span></div>
+    <div class="group-member-card" data-index="7" data-name="吴奕纯"><span>吴奕纯</span></div>
+    <div class="group-member-card" data-index="8" data-name="吴志豪"><span>吴志豪</span></div>
+    <div class="group-member-card" data-index="9" data-name="林彦洽"><span>林彦洽</span></div>
+    <div class="group-member-card" data-index="10" data-name="吴恩泽"><span>吴恩泽</span></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="join-bg"></div>
+  <div class="join-content">
+    <div class="section-header light">
+      <div class="section-tag">05 / JOIN US</div>
+      <h2 class="section-title">加入我们，<br>开启你的<span class="text-glow">科技之旅</span></h2>
+      <p class="section-desc">无论你是零基础还是技术大神，科技社都欢迎你的到来</p>
+    </div>
+    <div class="join-cards">
+      <div class="join-card">
+        <div class="join-step">01</div>
+        <h3>扫码报名</h3>
+        <p>填写报名表，告诉我们你的兴趣方向</p>
+      </div>
+      <div class="join-card">
+        <div class="join-step">02</div>
+        <h3>面试交流</h3>
+        <p>轻松的面对面交流，了解彼此的期待</p>
+      </div>
+      <div class="join-card">
+        <div class="join-step">03</div>
+        <h3>正式入社</h3>
+        <p>加入部门，开始你的科创冒险</p>
+      </div>
+    </div>
+    <div class="schedule-card">
+      <h3>📅 固定活动时间</h3>
+      <div class="schedule-grid">
+        <div class="schedule-item">
+          <div class="schedule-time">周一至周五</div>
+          <div class="schedule-desc">中午 12:30 - 14:00</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">周一和周三</div>
+          <div class="schedule-desc">下午 16:05 - 17:05</div>
+        </div>
+      </div>
+    </div>
+    <div class="cta-section">
+      <a href="#" class="btn btn-primary btn-large" id="signupBtn">
+        <span>立即加入</span>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <div class="nav-logo">
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">钱东中学<span class="logo-highlight">科技社</span></span>
+      </div>
+      <p class="footer-desc">探索科技无限可能，用创造改变世界。</p>
+    </div>
+    <div class="footer-center">
+      <h4>联系方式</h4>
+      <ul>
+        <li>📧 联系邮箱：qq13413406981@outlook.com</li>
+        <li>📍 学校高二楼 综合实践活动室</li>
+        <li>⏰ 周一至周五 12:30 - 14:00</li>
+        <li>⏰ 周一和周三 下午 16:05 - 17:05</li>
+      </ul>
+    </div>
+    <div class="footer-right">
+      <h4>加入我们</h4>
+      <div class="social-links">
+        <a href="#" class="social-link wechat-btn">💬 微信</a>
+        <a href="#" class="social-link qq-btn">🐧 QQ</a>
+      </div>
+      <p class="qr-hint">点击查看二维码</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 钱东中学科技社. All Rights Reserved. | 用 ❤️ 和代码构建</p>
+  </div>
+</footer>
+
+<div class="qr-modal" id="qrModal">
+  <div class="qr-modal-backdrop"></div>
+  <div class="qr-modal-content">
+    <button class="qr-close" id="qrClose">✕</button>
+    <div class="qr-modal-inner">
+      <h3 id="qrTitle">加入我们</h3>
+      <div class="qr-all" id="qrAll">
+        <div class="qr-row" id="qrRowWechat">
+          <div class="qr-row-title">💬 微信</div>
+          <div class="qr-pair">
+            <div class="qr-image-box">
+              <img src="images/qr-1.jpg" alt="社长微信" onerror="this.style.display='none'">
+            </div>
+            <p class="qr-desc">社长 · 罗俊淋</p>
+          </div>
+          <div class="qr-pair">
+            <div class="qr-image-box">
+              <img src="images/qr-2.jpg" alt="副社长微信" onerror="this.style.display='none'">
+            </div>
+            <p class="qr-desc">副社长 · 江俊锐</p>
+          </div>
+        </div>
+        <div class="qr-row" id="qrRowQq">
+          <div class="qr-row-title">🐧 QQ</div>
+          <div class="qr-pair">
+            <div class="qr-image-box">
+              <img src="images/qr-3.jpg" alt="社长QQ" onerror="this.style.display='none'">
+            </div>
+            <p class="qr-desc">社长 · 罗俊淋</p>
+          </div>
+          <div class="qr-pair">
+            <div class="qr-image-box">
+              <img src="images/qr-4.jpg" alt="副社长QQ" onerror="this.style.display='none'">
+            </div>
+            <p class="qr-desc">副社长 · 江俊锐</p>
+          </div>
+        </div>
+      </div>
+      <div class="qr-email-box" id="qrEmailBox">
+        <div class="qr-email-title">📧 或发送邮件至</div>
+        <a href="mailto:qq13413406981@outlook.com" class="qr-email-link">qq13413406981@outlook.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="member-modal" id="memberModal">
+  <div class="member-modal-backdrop"></div>
+  <div class="member-modal-content">
+    <button class="qr-close" id="memberClose">✕</button>
+    <div class="member-modal-inner">
+      <div class="member-photo-wrap">
+        <img id="memberPhoto" alt="">
+        <div class="member-empty" id="memberEmpty">暂无数据</div>
+      </div>
+      <h3 id="memberName"></h3>
+      <p class="member-role">社团成员</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

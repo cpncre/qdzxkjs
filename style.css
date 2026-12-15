@@ -1,0 +1,2411 @@
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.7);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(0, 212, 255, 0.15);
+  --border-glow: rgba(0, 212, 255, 0.4);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --accent-cyan: #00d4ff;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, #00d4ff, #3b82f6, #8b5cf6);
+  --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.5);
+  --glow-strong: 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: 12px 0;
+  background: rgba(10, 14, 23, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo-icon {
+  color: var(--accent-cyan);
+  font-size: 26px;
+  text-shadow: var(--glow-cyan);
+}
+
+.logo-highlight {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-cyan);
+}
+
+.nav-link.join-btn {
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-link.join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+  color: white;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 25px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 120px 40px 80px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+}
+
+.hero-content {
+  max-width: 1000px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+  margin-bottom: 40px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7); }
+  50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 212, 255, 0); }
+}
+
+.hero-title {
+  font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+  font-size: clamp(40px, 8vw, 88px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.title-line {
+  display: block;
+  color: var(--text-primary);
+}
+
+.title-gradient {
+  display: block;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 50px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 80px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 35px rgba(0, 212, 255, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-cyan);
+  transform: translateY(-3px);
+}
+
+.btn-large {
+  padding: 20px 48px;
+  font-size: 18px;
+}
+
+.btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--border-glow), transparent);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+  padding: 120px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-header.light .section-title,
+.section-header.light .section-desc {
+  color: white;
+}
+
+.section-tag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--accent-cyan);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.text-glow {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-desc {
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  max-width: 500px;
+  justify-self: center;
+  width: 100%;
+}
+
+.about-image .image-box {
+  max-height: 375px;
+}
+
+.image-box,
+.card-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(139, 92, 246, 0.08));
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.image-box.has-image,
+.card-image.has-image {
+  background: transparent;
+  border: none;
+}
+
+.image-box img,
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.member-avatar {
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  max-width: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(139, 92, 246, 0.1));
+  border: 2px solid var(--border-glow);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  flex-shrink: 0;
+}
+
+.member-avatar.has-image {
+  background: transparent;
+  border: 2px solid var(--border-glow);
+}
+
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.avatar-placeholder {
+  width: 55%;
+  height: 55%;
+  color: var(--accent-cyan);
+  opacity: 0.4;
+  display: block;
+}
+
+.image-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  gap: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+}
+
+.about-heading {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.about-text {
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.feature-info h4 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.feature-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.activities {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.activities-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.activity-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.activity-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.activity-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-glow);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.1);
+}
+
+.card-image {
+  aspect-ratio: 16/10;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.activity-card:hover .card-image {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15));
+}
+
+.card-content {
+  padding: 28px;
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+  margin-bottom: 14px;
+}
+
+.card-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.members-grid {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.member-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.member-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.member-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-glow);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.15);
+}
+
+.member-avatar {
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  max-width: 140px;
+  border-radius: 50%;
+}
+
+.member-card:hover .member-avatar {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.member-card:hover .member-avatar.has-image {
+  background: transparent;
+}
+
+.member-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.member-role {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--accent-cyan);
+  margin-bottom: 10px;
+}
+
+.member-info p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tech-minister-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 30px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.06), rgba(139, 92, 246, 0.06));
+  border: 1px solid var(--border-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-minister-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.08), transparent);
+  pointer-events: none;
+}
+
+.tech-minister-card:hover::before {
+  animation: techCardSweep 1.2s ease;
+}
+
+@keyframes techCardSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.tech-minister-card .member-info {
+  text-align: center;
+}
+
+.tech-minister-card .member-info h3 {
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.tech-minister-role {
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  color: var(--accent-purple);
+}
+
+.tech-minister-card .member-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tech-minister-card:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(139, 92, 246, 0.25);
+}
+
+.group-members {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.group-member-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-member-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.join {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(139, 92, 246, 0.05));
+  position: relative;
+  overflow: hidden;
+}
+
+.join-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.join-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.join-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.join-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 40px 30px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.join-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-5px);
+}
+
+.join-step {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.join-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.join-card p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.schedule-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 35px;
+  margin: 40px 0;
+  backdrop-filter: blur(10px);
+}
+
+.schedule-card h3 {
+  font-size: 20px;
+  margin-bottom: 24px;
+  color: var(--accent-cyan);
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.schedule-item {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.schedule-item:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.schedule-time {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.schedule-desc {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.qr-grid {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.qr-block {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.qr-block-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.qr-block-row {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.qr-block-item {
+  text-align: center;
+  flex: 1;
+  max-width: 180px;
+}
+
+.qr-block-img {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-block-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qr-block-item p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.qr-email-direct {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.qr-email-direct a {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.qr-email-direct a:hover {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+.footer {
+  background: rgba(0, 0, 0, 0.4);
+  border-top: 1px solid var(--border-color);
+  padding: 60px 40px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 40px;
+}
+
+.footer-desc {
+  color: var(--text-muted);
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.footer-center h4,
+.footer-right h4 {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: var(--accent-cyan);
+}
+
+.footer-center ul {
+  list-style: none;
+}
+
+.footer-center li {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.qr-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-color);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+  border-radius: 5px;
+}
+
+::selection {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+}
+
+.qr-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+}
+
+.qr-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.qr-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.qr-modal-content {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  padding: 28px 24px 22px;
+  max-width: 440px;
+  width: 94%;
+  text-align: center;
+  transform: scale(0.8);
+  transition: transform 0.35s ease;
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.2);
+}
+
+.qr-modal.active .qr-modal-content {
+  transform: scale(1);
+}
+
+.qr-pair {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+  margin: 0 8px;
+  vertical-align: top;
+}
+
+.qr-row {
+  margin-bottom: 18px;
+}
+
+.qr-row-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.qr-all {
+  text-align: center;
+}
+
+.qr-email-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-glow);
+  text-align: center;
+}
+
+.qr-email-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.qr-email-link {
+  font-size: 14px;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.qr-email-link:hover {
+  color: var(--accent-purple);
+  text-decoration: underline;
+}
+
+.qr-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qr-close:hover {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+}
+
+.qr-modal-inner h3 {
+  font-size: 20px;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.member-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+}
+
+.member-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.member-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.member-modal-content {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  max-width: 360px;
+  width: 94%;
+  text-align: center;
+  transform: scale(0.8);
+  transition: transform 0.35s ease;
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.2);
+}
+
+.member-modal.active .member-modal-content {
+  transform: scale(1);
+}
+
+.member-modal-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.member-photo-wrap {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 3px solid var(--border-glow);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+}
+
+.member-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.member-photo-wrap.has-photo img {
+  display: block;
+}
+
+.member-empty {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.member-photo-wrap.has-photo .member-empty {
+  display: none;
+}
+
+.member-modal-inner h3 {
+  font-size: 22px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.member-role {
+  font-size: 13px;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+}
+
+.group-member-card {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.group-member-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15);
+}
+
+.qr-image-box {
+  width: 110px;
+  height: 110px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.qr-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+  user-select: auto;
+  cursor: zoom-in;
+}
+
+@media (max-width: 768px) {
+  .qr-image-box img {
+    cursor: default;
+  }
+}
+
+.qr-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1e3a5f, #0f3b5e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #aaa;
+}
+
+.qr-fallback span {
+  font-size: 40px;
+}
+
+.qr-fallback p {
+  font-size: 13px;
+  color: #ddd;
+  margin: 0;
+}
+
+.qr-fallback small {
+  font-size: 11px;
+  color: #888;
+}
+
+.qr-desc {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  .about-image {
+    order: -1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .activities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .members-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 600px;
+  }
+  .group-members {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .activity-card:hover .card-image {
+    background: transparent;
+  }
+  .activity-card:hover {
+    transform: none;
+    border-color: var(--border-color);
+    box-shadow: none;
+  }
+  .member-card:hover .member-avatar {
+    background: transparent;
+  }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(10, 14, 23, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+  .hero-stats {
+    gap: 25px;
+  }
+  .stat-divider {
+    display: none;
+  }
+  section {
+    padding: 80px 24px;
+  }
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+  .members-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 100%;
+  }
+  .group-members {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+  .join-cards {
+    grid-template-columns: 1fr;
+  }
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .member-avatar {
+    width: 110px;
+    height: 110px;
+  }
+  .qr-modal-content {
+    padding: 24px 16px 18px;
+    max-width: 100%;
+    width: 96%;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .member-modal-content {
+    padding: 28px 20px 22px;
+    max-width: 92%;
+  }
+  .member-photo-wrap {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 18px;
+  }
+  .qr-image-box {
+    width: 120px;
+    height: 120px;
+  }
+  .qr-pair {
+    width: 128px;
+    margin: 0 4px;
+  }
+  .qr-block-img {
+    width: 110px;
+    height: 110px;
+  }
+  .qr-block-item {
+    max-width: 120px;
+  }
+  .qr-block-row {
+    gap: 14px;
+  }
+  .join-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .join-card {
+    padding: 26px 20px;
+  }
+  .join-step {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+  .join-card h3 {
+    font-size: 18px;
+  }
+  .join-card p {
+    font-size: 14px;
+  }
+  .join-bg {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .qr-block-row {
+    gap: 10px;
+  }
+  .qr-block-img {
+    width: 100px;
+    height: 100px;
+  }
+  .qr-block-item {
+    max-width: 110px;
+  }
+  .qr-block-item p {
+    font-size: 12px;
+  }
+  .members-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .group-members {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+  .member-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  .qr-row {
+    margin-bottom: 14px;
+  }
+  .qr-row-title {
+    font-size: 13px;
+  }
+  .qr-image-box {
+    width: 130px;
+    height: 130px;
+  }
+  .qr-pair {
+    width: 130px;
+    margin: 0 6px;
+  }
+  .qr-desc {
+    font-size: 12px;
+  }
+  .qr-email-link {
+    font-size: 13px;
+    word-break: break-all;
+  }
+}
+
+/* ============================================================
+   液态玻璃 · Liquid Glass 主题（附加层，覆盖原深色卡片风格）
+   ============================================================ */
+:root {
+  --lg-fill: linear-gradient(152deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(16, 24, 40, 0.52) 100%);
+  --lg-fill-soft: linear-gradient(152deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.035) 45%, rgba(16, 24, 40, 0.42) 100%);
+  --lg-rim: rgba(255, 255, 255, 0.18);
+  --lg-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --lg-inset: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* 背景光斑：让玻璃后面有可折射的颜色 */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.6;
+}
+body::before {
+  width: 70vw;
+  height: 70vw;
+  left: -18vw;
+  top: -22vw;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.34), rgba(0, 212, 255, 0) 68%);
+  animation: lgDriftA 26s ease-in-out infinite alternate;
+}
+body::after {
+  width: 64vw;
+  height: 64vw;
+  right: -16vw;
+  bottom: -18vw;
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0) 70%);
+  animation: lgDriftB 32s ease-in-out infinite alternate;
+}
+@keyframes lgDriftA {
+  to { transform: translate3d(5vw, 6vh, 0) scale(1.06); }
+}
+@keyframes lgDriftB {
+  to { transform: translate3d(-6vw, -5vh, 0) scale(1.05); }
+}
+
+#particles {
+  z-index: 1;
+}
+
+/* ---------- 玻璃卡片 ---------- */
+.activity-card,
+.member-card,
+.group-member-card,
+.join-card,
+.schedule-card,
+.schedule-item,
+.feature-item,
+.qr-modal-content,
+.member-modal-content {
+  position: relative;
+  isolation: isolate;
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow), var(--lg-inset);
+}
+
+/* 高光斜切：模拟玻璃表面的反光 */
+.activity-card::before,
+.member-card::before,
+.group-member-card::before,
+.join-card::before,
+.schedule-card::before,
+.schedule-item::before,
+.feature-item::before,
+.qr-modal-content::before,
+.member-modal-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 26%, rgba(255, 255, 255, 0) 47%),
+    radial-gradient(130% 80% at 6% -25%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%);
+}
+
+.member-card:hover,
+.group-member-card:hover,
+.join-card:hover,
+.feature-item:hover,
+.schedule-item:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), 0 0 34px rgba(0, 212, 255, 0.12), var(--lg-inset);
+}
+
+/* 技术部部长卡：带青色/紫色的彩色玻璃 */
+.tech-minister-card {
+  background: linear-gradient(152deg, rgba(0, 212, 255, 0.16) 0%, rgba(139, 92, 246, 0.12) 52%, rgba(16, 24, 40, 0.55) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.32),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- 图片占位框也走玻璃 ---------- */
+.image-box,
+.card-image {
+  background: var(--lg-fill-soft);
+  border: 1px solid var(--lg-rim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.card-image {
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* ---------- 导航栏 ---------- */
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(10, 14, 23, 0.55));
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.nav-link {
+  transition: all 0.3s ease;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nav-link.join-btn {
+  box-shadow: 0 10px 26px rgba(0, 212, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.nav-menu.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(10, 14, 23, 0.72));
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  box-shadow: 0 12px 30px rgba(0, 212, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-secondary,
+.social-link {
+  background: var(--lg-fill-soft);
+  border: 1px solid var(--lg-rim);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn-secondary:hover,
+.social-link:hover {
+  background: linear-gradient(152deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06) 45%, rgba(16, 24, 40, 0.42));
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4), 0 0 26px rgba(0, 212, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- 首屏徽标 ---------- */
+.hero-badge {
+  background: linear-gradient(152deg, rgba(255, 255, 255, 0.12), rgba(0, 212, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(6, 10, 18, 0.72));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* ---------- 弹窗（真正做背景模糊的玻璃） ---------- */
+.qr-modal-content,
+.member-modal-content {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55),
+              0 0 50px rgba(0, 212, 255, 0.16),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.qr-modal-backdrop,
+.member-modal-backdrop {
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+.qr-close {
+  background: linear-gradient(152deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.qr-close:hover {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.qr-email-box {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 二维码本身必须保持白底，否则扫不出来 */
+.qr-image-box {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- 成员头像 / 照片 ---------- */
+.member-avatar {
+  background: var(--lg-fill-soft);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+.member-avatar.has-image {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+.member-photo-wrap {
+  background: var(--lg-fill-soft);
+  border: 3px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 40px rgba(0, 212, 255, 0.18);
+}
+
+/* ---------- 滚动条也做成玻璃管 ---------- */
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(0, 212, 255, 0.75), rgba(139, 92, 246, 0.75));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- 小屏：削减模糊开销 ---------- */
+@media (max-width: 768px) {
+  body::before,
+  body::after {
+    filter: blur(26px);
+    opacity: 0.45;
+  }
+  .navbar.scrolled,
+  .footer,
+  .nav-menu.active {
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+  }
+}
+
+/* ============================================================
+   液态玻璃强化 v2：更透、更亮边、有真实背景模糊和扫光
+   ============================================================ */
+:root {
+  --lg-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(10, 16, 28, 0.36) 100%);
+  --lg-fill-soft: linear-gradient(150deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(10, 16, 28, 0.30) 100%);
+  --lg-rim: rgba(255, 255, 255, 0.30);
+  --lg-blur: blur(18px) saturate(180%);
+  --lg-shadow: 0 30px 70px rgba(0, 0, 0, 0.50);
+  --lg-inset: inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+              inset 0 0 26px rgba(255, 255, 255, 0.06);
+}
+
+/* 背景光斑加强：玻璃后面有明显流动的颜色 */
+body::before,
+body::after {
+  filter: blur(56px);
+  opacity: 0.85;
+}
+body::before {
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.46), rgba(0, 212, 255, 0) 66%);
+  animation-duration: 20s;
+}
+body::after {
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.42), rgba(139, 92, 246, 0) 68%);
+  animation-duration: 24s;
+}
+
+/* ---------- 真正的磨砂玻璃面 ---------- */
+.activity-card,
+.member-card,
+.group-member-card,
+.join-card,
+.schedule-card,
+.feature-item,
+.qr-modal-content,
+.member-modal-content {
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow), var(--lg-inset);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+}
+
+/* 内层小卡片不做二次模糊，避免叠加掉帧 */
+.schedule-item {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.06) 45%, rgba(10, 16, 28, 0.30));
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 0 18px rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- 悬停扫光 ---------- */
+.activity-card,
+.member-card,
+.group-member-card,
+.join-card,
+.feature-item {
+  overflow: hidden;
+}
+.activity-card::after,
+.member-card::after,
+.group-member-card::after,
+.join-card::after,
+.feature-item::after {
+  content: "";
+  position: absolute;
+  inset: -60% -120%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: linear-gradient(112deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  transform: translateX(-40%) rotate(6deg);
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+.activity-card:hover::after,
+.member-card:hover::after,
+.group-member-card:hover::after,
+.join-card:hover::after,
+.feature-item:hover::after {
+  opacity: 1;
+  animation: lgSweep 1.5s ease;
+}
+@keyframes lgSweep {
+  from { transform: translateX(-45%) rotate(6deg); }
+  to   { transform: translateX(45%) rotate(6deg); }
+}
+
+/* 扫光层压到内容下面 */
+.activity-card > *,
+.member-card > *,
+.group-member-card > *,
+.join-card > *,
+.feature-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 顶部与底部：更浓的玻璃 ---------- */
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(8, 12, 20, 0.55));
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(5, 8, 14, 0.70));
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- 按钮与胶囊 ---------- */
+.btn-secondary,
+.social-link {
+  background: var(--lg-fill-soft);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38),
+              inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+}
+
+.btn-primary,
+.nav-link.join-btn {
+  box-shadow: 0 16px 38px rgba(0, 212, 255, 0.38),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+              inset 0 -8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.hero-badge {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.18), rgba(0, 212, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+
+/* ---------- 头像 / 照片框 ---------- */
+.member-avatar {
+  border: 2px solid rgba(255, 255, 255, 0.34);
+  background: var(--lg-fill-soft);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.40),
+              0 16px 34px rgba(0, 0, 0, 0.40),
+              0 0 26px rgba(0, 212, 255, 0.14);
+}
+
+.image-box {
+  background: var(--lg-fill-soft);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+/* 技术部部长卡：彩色玻璃再浓一点 */
+.tech-minister-card {
+  background: linear-gradient(150deg, rgba(0, 212, 255, 0.24) 0%, rgba(139, 92, 246, 0.18) 50%, rgba(10, 16, 28, 0.40) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+              inset 0 0 40px rgba(0, 212, 255, 0.10);
+}
+
+/* ---------- 弹窗玻璃更透 ---------- */
+.qr-modal-content,
+.member-modal-content {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.07) 38%, rgba(10, 16, 28, 0.42));
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6),
+              0 0 70px rgba(0, 212, 255, 0.20),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* ---------- 小屏降级，保证流畅 ---------- */
+@media (max-width: 768px) {
+  .activity-card,
+  .member-card,
+  .group-member-card,
+  .join-card,
+  .schedule-card,
+  .feature-item,
+  .image-box {
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+  }
+  body::before,
+  body::after {
+    filter: blur(34px);
+    opacity: 0.6;
+  }
+}
+
+/* ============================================================
+   液态玻璃 v3：照片底部也玻璃化，背景动效从底下透上来
+   ============================================================ */
+.card-image,
+.image-box,
+.member-avatar,
+.member-photo-wrap {
+  position: relative;
+}
+
+/* 照片底部渐变淡出，露出下方玻璃层（光斑与粒子动效从这里透上来） */
+.card-image img,
+.about-image .image-box img,
+.member-photo-wrap img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.5) 82%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.5) 82%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* 照片底部压一层磨砂玻璃：折射照片边缘 + 透出后面的动效 */
+.card-image::after,
+.about-image .image-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  pointer-events: none;
+  z-index: 3;
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  backdrop-filter: blur(16px) saturate(185%);
+  background: linear-gradient(to top,
+    rgba(10, 16, 28, 0.40) 0%,
+    rgba(255, 255, 255, 0.10) 46%,
+    rgba(255, 255, 255, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.card-image::after {
+  border-radius: 0;
+}
+.about-image .image-box::after {
+  border-radius: 0 0 16px 16px;
+}
+
+/* 头像 / 弹窗照片：底部一圈玻璃反光 */
+.member-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 48%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.30);
+}
+.member-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 50%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* 卡片本体再透一点，让粒子/光晕更容易从照片底部穿过 */
+.activity-card .card-image {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(10, 16, 28, 0.22));
+}
+
+/* 小屏降级 */
+@media (max-width: 768px) {
+  .card-image::after,
+  .about-image .image-box::after {
+    -webkit-backdrop-filter: blur(9px) saturate(150%);
+    backdrop-filter: blur(9px) saturate(150%);
+  }
+}
+
+
+/* ============================================================
+   液态玻璃 v3.1：柔化照片底部的玻璃过渡（去掉硬接缝）
+   ============================================================ */
+.card-image img,
+.about-image .image-box img,
+.member-photo-wrap img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0.55) 86%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0.55) 86%, rgba(0, 0, 0, 0) 100%);
+}
+
+.card-image::after,
+.about-image .image-box::after {
+  height: 42%;
+  border-top: 0;
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  background: linear-gradient(to top,
+    rgba(10, 16, 28, 0.34) 0%,
+    rgba(255, 255, 255, 0.07) 55%,
+    rgba(255, 255, 255, 0) 100%);
+  box-shadow: inset 0 24px 30px -24px rgba(255, 255, 255, 0.35);
+  /* 让玻璃带从上往下渐渐出现，避免出现一条突变的横线 */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 60%, #000 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000 60%, #000 100%);
+}
+
+
+/* ============================================================
+   液态玻璃 v4：文字贴片更透明，底层星星/光晕能透上来
+   ============================================================ */
+.activity-card {
+  /* 顶部仍是玻璃反光，越往下越薄，底部几乎只剩一层膜 */
+  background: linear-gradient(160deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.07) 26%,
+    rgba(10, 16, 28, 0.16) 56%,
+    rgba(10, 16, 28, 0.09) 100%);
+  /* 只留很轻的模糊，保证小星星还看得出是点 */
+  -webkit-backdrop-filter: blur(3px) saturate(150%);
+  backdrop-filter: blur(3px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.40),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* 文字贴片：完全透空，只靠文字投影保证可读 */
+.activity-card .card-content {
+  background: none;
+}
+.activity-card .card-content h3,
+.activity-card .card-content p,
+.activity-card .card-tag {
+  text-shadow: 0 1px 3px rgba(3, 7, 14, 0.65), 0 0 18px rgba(3, 7, 14, 0.45);
+}
+
+/* 照片底部那层玻璃也调薄一点，别把星星挡死 */
+.card-image::after {
+  background: linear-gradient(to top,
+    rgba(10, 16, 28, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0) 100%);
+}
+
+/* 成员小卡同样透一点 */
+.member-card,
+.group-member-card {
+  background: linear-gradient(160deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 30%,
+    rgba(10, 16, 28, 0.16) 100%);
+  -webkit-backdrop-filter: blur(4px) saturate(150%);
+  backdrop-filter: blur(4px) saturate(150%);
+}
+.member-info p,
+.member-info h3,
+.group-member-card {
+  text-shadow: 0 1px 3px rgba(3, 7, 14, 0.55);
+}
+
+
+/* ============================================================
+   液态玻璃 v4.1：文字贴片近乎全透，粒子星星直接透上来
+   ============================================================ */
+.activities {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.activity-card {
+  background: linear-gradient(160deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 28%,
+    rgba(10, 16, 28, 0.05) 58%,
+    rgba(10, 16, 28, 0.02) 100%);
+  /* 去掉磨砂，星星才不会被糊掉 */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.activity-card:hover {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5),
+              0 0 34px rgba(0, 212, 255, 0.16),
+              inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* 贴片彻底透空，只留文字投影保证可读 */
+.activity-card .card-content {
+  background: none;
+  box-shadow: none;
+}
+
+/* 成员卡也去掉磨砂，星星同样透上来 */
+.member-card,
+.group-member-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(160deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 30%,
+    rgba(10, 16, 28, 0.06) 100%);
+}
+
+
+/* ============================================================
+   液态玻璃 v5：照片少压一点，文字方框单独做成玻璃片
+   ============================================================ */
+/* 1) 照片只在最底部一小段过渡，剩下的保持原图清晰 */
+.card-image img,
+.about-image .image-box img {
+  -webkit-mask-image: linear-gradient(to bottom,
+    #000 0%, #000 88%, rgba(0, 0, 0, 0.65) 96%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom,
+    #000 0%, #000 88%, rgba(0, 0, 0, 0.65) 96%, rgba(0, 0, 0, 0) 100%);
+}
+.card-image::after {
+  height: 20%;
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+  background: linear-gradient(to top,
+    rgba(10, 16, 28, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 60%,
+    rgba(255, 255, 255, 0) 100%);
+}
+.about-image .image-box::after {
+  height: 22%;
+}
+
+/* 2) 活动卡片的文字方框：独立玻璃片 */
+.activity-card .card-content {
+  margin: 14px 14px 16px;
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: linear-gradient(150deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 42%,
+    rgba(10, 16, 28, 0.22) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  -webkit-backdrop-filter: blur(5px) saturate(165%);
+  backdrop-filter: blur(5px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+              0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+/* 3) 成员卡片的名字/职位方框也做成玻璃片 */
+.member-card:not(.tech-minister-card) .member-info {
+  margin: 0 6px;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(150deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(10, 16, 28, 0.18) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: blur(4px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 22px rgba(0, 0, 0, 0.24);
+}
+
+/* 4) 加入我们的三步方框、时间方框保持玻璃但更亮一点边 */
+.join-card,
+.schedule-item {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+              0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+/* 5) 手机端：文字方框的模糊再降一档 */
+@media (max-width: 768px) {
+  .activity-card .card-content,
+  .member-card:not(.tech-minister-card) .member-info {
+    -webkit-backdrop-filter: blur(3px) saturate(150%);
+    backdrop-filter: blur(3px) saturate(150%);
+  }
+}
+
+
+/* ============================================================
+   液态玻璃 v6：社团活动卡片与文字框尺寸统一
+   ============================================================ */
+.activities-grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.activity-card .card-image {
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+}
+
+.activity-card .card-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 178px;
+}
+
+/* 小标题固定占位，保证三列文字基线一致 */
+.activity-card .card-content h3 {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.activity-card .card-content p {
+  flex: 1 1 auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .activity-card .card-content {
+    min-height: 150px;
+  }
+}
+
+/* ============================================================
+   液态玻璃 v7：修手机端成员卡被挤掉的布局 bug
+   .tech-minister-card 的 span 2 在单列网格里会强插出第二列
+   ============================================================ */
+@media (max-width: 480px) {
+  .members-grid {
+    grid-template-columns: 1fr;
+  }
+  .members-grid .member-card,
+  .members-grid .tech-minister-card {
+    grid-column: 1 / -1;
+  }
+}
