@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /sitemap.xml
+Disallow: /sitemap_index.xml
+
+User-agent: Baiduspider
+Disallow: /sitemap.xml
+
+User-agent: Sogou
+Disallow: /sitemap.xml
+
+User-agent: 360Spider
+Disallow: /sitemap.xml
