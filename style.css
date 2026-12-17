@@ -3010,3 +3010,80 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+/* 社团成员照片暂时屏蔽：成员卡改为纯展示，不再提示可点击 */
+.group-members.is-static .group-member-card {
+  cursor: default;
+}
+.group-members.is-static .group-member-card:hover {
+  transform: none;
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+.group-members.is-static .group-member-card:hover::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* ============================================================
+   性能优化：手机 / 低配触屏设备关闭液态玻璃重特效
+   主要是 backdrop-filter 逐帧模糊 + 大面积光斑动画最吃 GPU
+   ============================================================ */
+@media (max-width: 768px), (pointer: coarse) {
+  /* 1. 关闭所有毛玻璃模糊，改用半透明实色背景 */
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* 2. 停掉背景光斑与网格的持续动画，去掉大半径模糊 */
+  body::before,
+  body::after {
+    animation: none !important;
+    filter: none !important;
+    opacity: 0.42 !important;
+  }
+  .hero-grid,
+  .badge-dot,
+  .ai-btn-online::after {
+    animation: none !important;
+  }
+
+  /* 3. 导航、页脚、弹窗、聊天面板用更实的底色，避免透明得看不清 */
+  .navbar.scrolled,
+  .nav-menu.active,
+  .footer,
+  .member-modal-content,
+  .qr-modal-content,
+  .ai-chat-panel {
+    background: rgba(9, 14, 25, 0.96) !important;
+  }
+
+  /* 4. 卡片用半透明实色渐变替代玻璃，保留层次但不再实时模糊 */
+  .activity-card,
+  .member-card,
+  .group-member-card,
+  .join-card,
+  .schedule-card,
+  .feature-item,
+  .schedule-item,
+  .qr-block,
+  .tech-minister-card {
+    background: linear-gradient(155deg, rgba(26, 36, 58, 0.96), rgba(11, 17, 30, 0.97)) !important;
+  }
+
+  /* 5. 照片底部的玻璃过渡改成普通渐变遮罩 */
+  .card-image::after,
+  .about-image .image-box::after {
+    background: linear-gradient(to top,
+      rgba(10, 16, 28, 0.82) 0%,
+      rgba(10, 16, 28, 0.26) 55%,
+      rgba(10, 16, 28, 0) 100%) !important;
+  }
+
+  .member-modal-backdrop,
+  .qr-modal-backdrop {
+    background: rgba(3, 7, 15, 0.76) !important;
+  }
+}

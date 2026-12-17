@@ -19,8 +19,9 @@
   let mouse = { x: null, y: null, radius: 150 };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSmallScreen = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  const FRAME_INTERVAL = isSmallScreen ? 66 : 33;
-  const PARTICLE_SCALE = 0.7; // 画布按 70% 分辨率渲染再拉伸，像素量减少一半，肉眼几乎无差别
+  const isLowPowerDevice = isSmallScreen || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const FRAME_INTERVAL = isLowPowerDevice ? 160 : 33; // 低配/手机约 6fps，桌面约 30fps，肉眼仍有轻微流动感
+  const PARTICLE_SCALE = isSmallScreen ? 0.5 : 0.7; // 手机画布再降分辨率，像素量减半，进一步减轻 GPU 压力
   let viewW = window.innerWidth;
   let viewH = window.innerHeight;
   let particleRaf = null;
@@ -92,8 +93,8 @@
 
   function initParticles() {
     // 粒子数量按屏幕大小收缩，小屏最多 24 颗，桌面最多 64 颗
-    const maxCount = isSmallScreen ? 24 : 64;
-    const count = Math.min(maxCount, Math.max(10, Math.floor((viewW * viewH) / 22000)));
+    const maxCount = isSmallScreen ? 12 : 64;
+    const count = Math.min(maxCount, Math.max(isSmallScreen ? 6 : 10, Math.floor((viewW * viewH) / 22000)));
     particles = [];
     for (let i = 0; i < count; i++) {
       particles.push(new Particle());
@@ -101,6 +102,7 @@
   }
 
   function connectParticles() {
+    if (isSmallScreen) return; // 手机端不画粒子连线，省掉大量描边开销
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const dx = particles[i].x - particles[j].x;
@@ -347,13 +349,17 @@
     memberModal.classList.add('active');
   }
 
-  document.querySelectorAll('.group-member-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const idx = card.getAttribute('data-index');
-      const name = card.getAttribute('data-name');
-      openMemberModal(idx, name);
+  // 社团成员照片暂时屏蔽：点击成员卡不再弹出照片弹窗
+  const MEMBER_PHOTO_ENABLED = false;
+  if (MEMBER_PHOTO_ENABLED) {
+    document.querySelectorAll('.group-member-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = card.getAttribute('data-index');
+        const name = card.getAttribute('data-name');
+        openMemberModal(idx, name);
+      });
     });
-  });
+  }
 
   if (memberClose) memberClose.addEventListener('click', () => memberModal.classList.remove('active'));
   if (memberModal) memberModal.querySelector('.member-modal-backdrop').addEventListener('click', () => memberModal.classList.remove('active'));
@@ -389,6 +395,12 @@
     const AI_FALLBACK = '这个问题有点超纲了，林智浩我暂时答不上来😅\n你可以发邮件到 qq13413406981@outlook.com 问社长，或者换个问法问我——比如「怎么加入」「活动时间」「有什么设备」「社长是谁」「拿过哪些奖」。';
 
     const AI_TROLL_RULES = [
+      {
+        re: /扎啤/,
+        replies: [
+          '你才是扎啤～'
+        ]
+      },
       {
         re: /(水不水|很水|多水|水社团|垃圾社团|垃圾|废物|混日子|烂社团|没意思|骗人的)/,
         replies: [
@@ -466,9 +478,13 @@
       },
       {
         id: 'name_origin',
-        keywords: ['名字由来', '为什么叫林智浩', '为什么叫这个名字', '名字怎么来的', '为什么是你', '谁起的名字', '名字谁起'],
-        patterns: ['为什么叫林智浩', '为什么你叫林智浩', '你为什么叫林智浩', '名字由来', '名字怎么来的', '为什么叫林智浩啊', '为什么叫这个名字', '你为什么叫这个名字', '谁给你起的名字', '名字是谁起的', '你为什么叫林智浩呢', '为什么是你', '你怎么叫林智浩'],
-        answers: ['我是高二四班的一位帅哥，我是自愿想上来的～\n科技社有什么不懂的，问我就行！']
+        keywords: ['名字由来', '名字的由来', '名字来源', '名字的来源', '名字来历', '名字的来历', '名字来由', '名字的来由', '名字起源', '名字含义', '名字的意思', '为什么叫林智浩', '为什么叫这个名字', '为啥叫林智浩', '怎么叫林智浩', '名字怎么来的', '名字是谁起的', '谁起的名字', '谁取的名字', '谁给你起的名字', '为什么是你', '你是自愿的吗', '你是自愿的吧', '自愿的'],
+        patterns: ['为什么叫林智浩', '为什么你叫林智浩', '你为什么叫林智浩', '名字由来', '名字的由来', '名字的由来是什么', '名字由来是什么', '名字怎么来的', '你的名字怎么来的', '你名字怎么来的', '为什么叫林智浩啊', '为什么叫这个名字', '你为什么叫这个名字', '谁给你起的名字', '谁起的名字', '名字是谁起的', '名字谁取的', '谁取的名字', '这名字谁取的', '你为什么叫林智浩呢', '为什么是你', '你怎么叫林智浩', '你为啥叫林智浩', '为啥叫林智浩', '名字的来历', '名字来历', '名字的来源', '名字来源', '名字的含义', '名字什么意思', '名字是什么意思', '名字有什么含义', '名字有什么由来', '你名字的来历', '你名字的由来', '你名字的来由', '你名字从哪来', '名字怎么取的', '名字谁起的', '谁起的这名字', '你是自愿的吗', '你是自愿来的吗', '你是自愿的吧'],
+        answers: [
+          '我是高二四班的一位帅哥，我是自愿想上来的～\n科技社有什么不懂的，问我就行！',
+          '问名字由来呀～ 我嘛，是高二四班的一位帅哥，自愿想上来的😎 社团的事有啥想知道的，尽管问我！',
+          '这名字的由来其实很简单：我是高二四班的一位帅哥，我是自愿想上来的～ 还有什么想了解的，直接问我就好！'
+        ]
       },
       {
         id: 'see_real',
@@ -760,6 +776,14 @@
       for (let i = 0; i < AI_TROLL_RULES.length; i++) {
         if (AI_TROLL_RULES[i].re.test(text)) {
           return aiPick(AI_TROLL_RULES[i].replies);
+        }
+      }
+
+      // 问名字由来 / 名字含义 / 谁起的名字 / 是不是自愿的，直接按名字由来回答，避免被当成超纲
+      const AI_NAME_ORIGIN_RE = /(?:(?:名字|姓名|这名|林智浩).{0,10}(?:由来|来源|来历|来由|起源|含义|意思|怎么来|咋来|从哪来|哪来的|怎么起|咋起|怎么取|咋取|谁起|谁取|谁给|谁定|谁想|谁帮|为什么叫|为啥叫|为何叫|怎么叫|咋叫))|(?:(?:为什么|为啥|为何|怎么|咋|谁).{0,8}(?:叫|起|取|定|想|给).{0,8}(?:林智浩|这个名字|这名|你的名字|你名字))|(?:(?:谁|谁给|谁帮|谁替).{0,8}(?:起|取|定|想|给).{0,6}(?:名字|名|林智浩))|(?:名字).{0,6}(?:什么意思|啥意思|含义|寓意)|(?:你|您)?(?:是)?自愿/;
+      if (AI_NAME_ORIGIN_RE.test(text)) {
+        for (let i = 0; i < AI_KB.length; i++) {
+          if (AI_KB[i].id === 'name_origin') return aiPick(AI_KB[i].answers);
         }
       }
 
