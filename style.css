@@ -2464,6 +2464,7 @@ body::after {
   flex-shrink: 0;
   width: 44px;
   height: 44px;
+  padding: 2px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -2474,10 +2475,13 @@ body::after {
               inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
 }
 
-.ai-btn-icon svg {
-  width: 24px;
-  height: 24px;
+.ai-btn-icon .ai-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
+  background: #b9dcf2;
 }
 
 .ai-btn-online {
@@ -2544,9 +2548,9 @@ body::after {
     width: 38px;
     height: 38px;
   }
-  .ai-btn-icon svg {
-    width: 20px;
-    height: 20px;
+  .ai-btn-icon .ai-avatar-img {
+    width: 100%;
+    height: 100%;
   }
   .ai-btn-name {
     font-size: 14px;
@@ -2612,6 +2616,7 @@ body::after {
   position: relative;
   width: 40px;
   height: 40px;
+  padding: 2px;
   border-radius: 50%;
   flex-shrink: 0;
   display: flex;
@@ -2623,10 +2628,13 @@ body::after {
               inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
 }
 
-.ai-chat-avatar svg {
-  width: 22px;
-  height: 22px;
+.ai-chat-avatar .ai-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
+  background: #b9dcf2;
 }
 
 .ai-chat-title {
@@ -2731,10 +2739,13 @@ body::after {
   margin-bottom: 2px;
 }
 
-.ai-msg-avatar svg {
-  width: 16px;
-  height: 16px;
+.ai-msg-avatar .ai-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
   display: block;
+  background: #b9dcf2;
 }
 
 .ai-msg-bubble {
