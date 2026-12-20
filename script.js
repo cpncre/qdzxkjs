@@ -21,19 +21,30 @@
   const isSmallScreen = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
   const isLowPowerDevice = isSmallScreen || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   const FRAME_INTERVAL = isLowPowerDevice ? 160 : 33; // 低配/手机约 6fps，桌面约 30fps，肉眼仍有轻微流动感
-  const PARTICLE_SCALE = isSmallScreen ? 0.5 : 0.7; // 手机画布再降分辨率，像素量减半，进一步减轻 GPU 压力
+  // 手机端保持 0.5 低分辨率（省性能）；电脑端按 devicePixelRatio 高清渲染（上限 2x、总像素控制在约 1200 万内），
+  // 高分屏/高缩放屏幕上颗粒边缘清晰，不再被放大拉糊成马赛克
+  const PARTICLE_PIXEL_BUDGET = 12000000;
+  let particleScale = isSmallScreen ? 0.5 : 1;
   let viewW = window.innerWidth;
   let viewH = window.innerHeight;
   let particleRaf = null;
   let particleRunning = false;
   let lastFrame = 0;
 
+  function calcParticleScale() {
+    if (isSmallScreen) return 0.5;
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    const area = Math.max(1, viewW * viewH);
+    return Math.max(1, Math.min(dpr, Math.sqrt(PARTICLE_PIXEL_BUDGET / area)));
+  }
+
   function resizeCanvas() {
     viewW = window.innerWidth;
     viewH = window.innerHeight;
-    canvas.width = Math.max(1, Math.round(viewW * PARTICLE_SCALE));
-    canvas.height = Math.max(1, Math.round(viewH * PARTICLE_SCALE));
-    ctx.setTransform(PARTICLE_SCALE, 0, 0, PARTICLE_SCALE, 0, 0);
+    particleScale = calcParticleScale();
+    canvas.width = Math.max(1, Math.round(viewW * particleScale));
+    canvas.height = Math.max(1, Math.round(viewH * particleScale));
+    ctx.setTransform(particleScale, 0, 0, particleScale, 0, 0);
   }
 
   resizeCanvas();
@@ -379,7 +390,7 @@
 
     const BOT_ICON = '<img class="ai-avatar-img" src="images/linzhihao-avatar.jpg" alt="" width="64" height="64" draggable="false">';
 
-    const AI_WELCOME = '哈喽～我是林智浩，钱东中学科技社的 AI 小助手🤖\n怎么加入、活动时间、设备、社团成员、近日资讯、比赛获奖……有想问的直接说，用大白话就行～';
+    const AI_WELCOME = '哈喽～我是林智浩，钱东中学科技社的 AI 小助手🤖\n怎么加入、活动时间、设备、社团成员、近期资讯、比赛获奖……有想问的直接说，用大白话就行～';
 
     const AI_GREETINGS = [
       '哈喽～我是林智浩，科技社的 AI 小助手！想问什么直接说就行～',
@@ -394,7 +405,7 @@
       '拜拜～ 有空来高二楼综合实践活动室玩呀！',
       '好嘞，下次见～ 想了解了随时来问我！'
     ];
-    const AI_FALLBACK = '这个问题有点超纲了，林智浩我暂时答不上来😅\n你可以发邮件到 qq13413406981@outlook.com 问社长，或者换个问法问我——比如「怎么加入」「活动时间」「有什么设备」「社长是谁」「拿过哪些奖」「近日资讯」。';
+    const AI_FALLBACK = '这个问题有点超纲了，林智浩我暂时答不上来😅\n你可以发邮件到 qq13413406981@outlook.com 问社长，或者换个问法问我——比如「怎么加入」「活动时间」「有什么设备」「社长是谁」「拿过哪些奖」「近期资讯」。';
 
     const AI_TROLL_RULES = [
       {
@@ -510,13 +521,13 @@
         id: 'ability',
         keywords: ['能做什么', '会什么', '有什么功能', '能干嘛', '能帮我什么'],
         patterns: ['你能做什么', '你能干嘛', '你能干什么', '你会什么', '你可以做什么', '你能帮我什么', '能问什么', '可以问什么', '你能回答什么', '有什么功能', '怎么用你', '你能回答哪些问题', '你可以回答什么', '你知道什么', '能问你吗', '可以问你吗', '能问问题吗'],
-        answers: ['我可以帮你解答这些：\n· 加入与招新：怎么报名、面试、零基础能不能来、收不收费\n· 社团介绍：成立时间、成员、部门、特色\n· 活动相关：活动时间、地点、平时都做什么\n· 技术学习：编程、机器人、无人机、AI、STM32\n· 近日资讯：最近动态、近一年获奖项目、招新通知\n· 成员与获奖、联系方式等等\n直接问我，用大白话就行～']
+        answers: ['我可以帮你解答这些：\n· 加入与招新：怎么报名、面试、零基础能不能来、收不收费\n· 社团介绍：成立时间、成员、部门、特色\n· 活动相关：活动时间、地点、平时都做什么\n· 技术学习：编程、机器人、无人机、AI、STM32\n· 近期资讯：最近动态、近一年获奖项目、招新通知\n· 成员与获奖、联系方式等等\n直接问我，用大白话就行～']
       },
       {
         id: 'join',
         keywords: ['加入', '入社', '进社', '报名', '招新', '招人', '纳新', '收人', '进科技社', '进社团', '加入你们', '加入科技社', '加入社团'],
         patterns: ['加入', '入社', '报名', '招新', '怎么加入', '如何加入', '我想加入', '我要加入', '我想进', '怎么进', '加入方式', '报名方式', '怎么报名', '我要报名', '能加入吗', '可以加入吗', '还能加入吗', '现在还能进吗', '现在还能报名吗', '现在可以报名吗', '还招人吗', '招新吗', '招新时间', '入社流程', '加入流程', '怎么入社', '报名流程', '怎么进科技社', '怎么加入你们', '怎么才能加入', '怎样才能加入', '我想加入科技社', '我想进科技社', '我能加入吗', '容易进吗', '容易进', '好进吗', '好不好进', '难进吗', '容易进去吗', '进得去吗', '容不容易进', '好进不', '容易加入吗', '好加入吗', '加社团容易吗', '进社团容易吗', '加入容易吗', '进社团难吗', '加社团难吗', '入社难吗', '难进不难进', '进得去不', '能进去吗'],
-        answers: ['想加入我们的话，先把流程记一下～ 入社流程就三步：扫码报名 → 面试交流 → 正式入社。\n我们主要面向高一、高二，零基础完全可以来，有一点基础更好，最看重的是上进、虚心、好学。\n不过要跟你说清楚：近期暂时没有招新需求～ 如果之后有招新，会第一时间在「近日资讯」页发布通知，到时候按流程报名就行。想提前咨询可以发邮件到 qq13413406981@outlook.com 找社长～']
+        answers: ['想加入我们的话，先把流程记一下～ 入社流程就三步：扫码报名 → 面试交流 → 正式入社。\n我们主要面向高一、高二，零基础完全可以来，有一点基础更好，最看重的是上进、虚心、好学。\n不过要跟你说清楚：近期有招新计划，但招新人数待定～ 人数和报名安排确定后，会第一时间在「近期资讯」页发布通知，到时候按流程报名就行。想提前咨询可以发邮件到 qq13413406981@outlook.com 找社长～']
       },
       {
         id: 'interview',
@@ -609,7 +620,13 @@
         id: 'awards',
         keywords: ['获奖', '奖项', '荣誉', '一等奖', '三等奖', '几等奖', '什么奖', '季军', '殿军', '名次', '什么名次', '第几名', '排第几', 'atc', '什么成绩', '拿奖', '比赛成绩', '得过什么奖', '拿过什么奖', '创业创客赛', '创客赛', '无人机比赛', '科技创新大赛', '青少年科技创新大赛', '校内比赛', '校内获奖', '校内奖', '校内的奖'],
         patterns: ['获奖', '拿过什么奖', '获得过哪些奖', '有什么荣誉', '比赛成绩怎么样', '获奖情况', '拿过哪些奖', '拿过奖吗', '得过什么奖', '都获过什么奖', '获奖多吗', '获过什么奖', '得奖', '拿奖', '有什么奖', '比赛拿了什么奖', '成绩怎么样', '比赛拿奖了吗', '拿奖了吗', '有拿奖吗', '比赛获奖', '获过奖吗', '拿了第几名', '第几名', '什么名次', '名次怎么样', '排第几', '几等奖', '拿了什么奖', '拿了第几', '什么成绩', 'atc成绩', '科技创新大赛', '青少年科技创新大赛', '钱东中学青少年科技创新大赛', '饶平县钱东中学青少年科技创新大赛', '校内比赛', '校内拿奖', '校内获奖', '校内的奖'],
-        answers: ['成绩这块拿得出手～ 学校去参加比赛基本都能拿到奖。\n举几个近一年的例子：\n· 今年 12 月在潮州市举办的广东省创业创客赛：无人机项目一等奖，同一个比赛里的 ATC 机器人项目三等奖；\n· 2026 年 10 月校内的饶平县钱东中学青少年科技创新大赛：一等奖；\n· 去年的广东省 ATC 机器人比赛：一共 3 个奖项，两个一等奖（一个季军、一个殿军）和一个三等奖。\n页面上的「获奖累计 50」是累计下来的数据哈～']
+        answers: ['成绩这块拿得出手～ 学校去参加比赛基本都能拿到奖。\n举几个近一年的例子：\n· 今年 12 月在潮州市举办的广东省创业创客赛：无人机项目一等奖，同一个比赛里的 ATC 机器人项目三等奖；\n· 2026 年 10 月校内的饶平县钱东中学青少年科技创新大赛：一等奖；\n· 去年的广东省 ATC 机器人比赛：一共 3 个奖项，两个一等奖（一个季军、一个殿军）和一个三等奖。\n其中去年 ATC 的季军和 10 月校内的一等奖，都是社长罗俊淋和副社长江俊锐两个人一起拿的～\n页面上的「获奖累计 50」是累计下来的数据哈～']
+      },
+      {
+        id: 'leader_awards',
+        keywords: ['社长拿奖', '社长获奖', '副社长拿奖', '社长奖项', '社长荣誉', '季军', '社长成绩'],
+        patterns: ['社长拿过什么奖', '社长获得过什么奖项', '社长获过什么奖', '副社长拿过什么奖', '社长得过什么奖', '两位社长拿过什么奖', '社长比赛成绩', '社长拿过什么名次', '社长获得过什么荣誉'],
+        answers: ['社长罗俊淋和副社长江俊锐一起拿过这些奖～\n· 去年广东省 ATC 机器人比赛的季军（一等奖），是社长和副社长两个人一起获得的；\n· 2026 年 10 月校内的饶平县钱东中学青少年科技创新大赛一等奖，也是两位社长共同获得的。\n想看社团全部的获奖成绩，可以问我「拿过哪些奖」～']
       },
       {
         id: 'competitions',
@@ -681,7 +698,7 @@
         id: 'join_process',
         keywords: ['流程', '步骤', '扫码报名'],
         patterns: ['加入流程', '入社流程', '报名流程', '步骤是什么', '怎么报名', '去哪报名', '在哪里报名', '报名方式', '扫码报名', '怎么扫码', '报名要带什么', '报名流程是什么', '流程是怎样的', '怎么加入的步骤', '要几步'],
-        answers: ['入社流程（有招新时）就三步：\n1. 扫码报名（点页面「加入我们」或底部微信/QQ 二维码）；\n2. 面试交流——轻松聊聊你对社团和科技的兴趣；\n3. 正式入社，面试通过后会被拉进微信群。\n不过近期暂时没有招新需求；如果之后有招新，会在「近日资讯」页发布通知，到时候按这个流程来就行。也可以先发邮件到 qq13413406981@outlook.com 问问社长～']
+        answers: ['入社流程（有招新时）就三步：\n1. 扫码报名（点页面「加入我们」或底部微信/QQ 二维码）；\n2. 面试交流——轻松聊聊你对社团和科技的兴趣；\n3. 正式入社，面试通过后会被拉进微信群。\n不过近期有招新计划、招新人数待定；人数和报名安排确定后，会在「近期资讯」页发布通知，到时候按这个流程来就行。也可以先发邮件到 qq13413406981@outlook.com 问问社长～']
       },
       {
         id: 'visit',
@@ -709,9 +726,15 @@
       },
       {
         id: 'news',
-        keywords: ['近日资讯', '今日资讯', '最新资讯', '近期资讯', '社团资讯', '资讯', '新闻', '动态', '社团动态', '最新消息', '最新通知', '最近消息', '最近通知', '通知', '公告', '喜报', '新鲜事', '近况', '最近情况', '最近发生', '发生了什么', '社团新闻', '科技社新闻', '科技社动态', '获奖项目', '近一年获奖项目', '获奖名单', '活动预告'],
-        patterns: ['近日资讯', '今日资讯', '近日资讯有什么', '近日资讯有什么内容', '资讯页有什么', '资讯页在哪', '怎么看近日资讯', '科技社有什么新闻', '科技社有什么资讯', '科技社最近有什么动态', '科技社最近怎么样', '社团最近有什么新闻', '社团最近有什么动态', '社团最近怎么样', '最近有什么新闻', '最近有什么资讯', '最近有什么动态', '最近有什么消息', '最近有什么通知', '最近有什么新鲜事', '最近发生了什么', '最近社团发生了什么', '近期有什么新闻', '近期有什么通知', '近期有什么动态', '最近有什么新消息', '有什么最新消息', '有什么通知', '有什么公告', '最新通知是什么', '社团近况', '科技社近况', '最近有什么喜报', '近一年获奖项目', '近一年获奖项目有哪些', '获奖项目有哪些', '最近拿了什么奖', '最近有什么新闻吗'],
-        answers: ['我帮你看了一下「近日资讯」～ 最近整理的内容有这些：\n· 🏆 近一年获奖 6 项（按时间从近到远）：\n  - 2026 年 12 月 · 潮州，广东省创业创客赛：无人机一等奖、ATC 机器人三等奖（共 2 项）；\n  - 2026 年 10 月 · 校内，饶平县钱东中学青少年科技创新大赛：一等奖（共 1 项）；\n  - 去年，广东省 ATC 机器人比赛：两个一等奖（一个季军、一个殿军）+ 一个三等奖（共 3 项）。\n· 📢 社团动态：设备升级，新增 VR 眼镜体验；比赛方面会参加 ATC、WRC 以及无人机、创客类比赛。\n· 📋 招新通知：近期暂时没有招新需求；如果之后有招新，会在「近日资讯」页第一时间发布通知。\n· 📊 速览数据：6 项近一年获奖 / 50+ 累计获奖 / 0 元社团费 / 近期暂无招新需求。\n活动时间固定在周一至周五 12:30–14:00、周一和周三 16:05–17:05，地点在学校高二楼综合实践活动室。\n想看完整版就点页面顶部的「近日资讯」标签～']
+        keywords: ['近期资讯', '今日资讯', '最新资讯', '近期资讯', '社团资讯', '资讯', '新闻', '动态', '社团动态', '最新消息', '最新通知', '最近消息', '最近通知', '通知', '公告', '喜报', '新鲜事', '近况', '最近情况', '最近发生', '发生了什么', '社团新闻', '科技社新闻', '科技社动态', '获奖项目', '近一年获奖项目', '获奖名单', '活动预告'],
+        patterns: ['近期资讯', '今日资讯', '近期资讯有什么', '近期资讯有什么内容', '资讯页有什么', '资讯页在哪', '怎么看近期资讯', '科技社有什么新闻', '科技社有什么资讯', '科技社最近有什么动态', '科技社最近怎么样', '社团最近有什么新闻', '社团最近有什么动态', '社团最近怎么样', '最近有什么新闻', '最近有什么资讯', '最近有什么动态', '最近有什么消息', '最近有什么通知', '最近有什么新鲜事', '最近发生了什么', '最近社团发生了什么', '近期有什么新闻', '近期有什么通知', '近期有什么动态', '最近有什么新消息', '有什么最新消息', '有什么通知', '有什么公告', '最新通知是什么', '社团近况', '科技社近况', '最近有什么喜报', '近一年获奖项目', '近一年获奖项目有哪些', '获奖项目有哪些', '最近拿了什么奖', '最近有什么新闻吗'],
+        answers: ['我帮你看了一下「近期资讯」～ 最近整理的内容有这些：\n· 🏆 近一年获奖 6 项（按时间从近到远）：\n  - 2026 年 12 月 · 潮州，广东省创业创客赛：无人机一等奖、ATC 机器人三等奖（共 2 项）；\n  - 2026 年 10 月 · 校内，饶平县钱东中学青少年科技创新大赛：一等奖（共 1 项）；\n  - 去年，广东省 ATC 机器人比赛：两个一等奖（一个季军、一个殿军）+ 一个三等奖（共 3 项）。\n· 📢 社团动态：12 月 21 日举行潮州市比赛一等奖颁奖仪式，奖牌已到手（页面有奖牌实拍）；设备升级，新增 VR 眼镜体验；比赛方面会参加 ATC、WRC 以及无人机、创客类比赛。\n· 📣 小喇叭：本周三（12 月 23 日）社团开放日，地点在学校高二楼综合实践活动室，想过去的同学都可以到场体验。\n· 📋 招新通知：近期有招新计划，招新人数待定；人数和报名安排确定后，会在「近期资讯」页第一时间发布通知。\n· 📊 速览数据：6 项近一年获奖 / 50+ 累计获奖 / 0 元社团费 / 近期招新计划人数待定。\n活动时间固定在周一至周五 12:30–14:00、周一和周三 16:05–17:05，地点在学校高二楼综合实践活动室。\n想看完整版就点页面顶部的「近期资讯」标签～']
+      },
+      {
+        id: 'open_day',
+        keywords: ['开放日', '社团开放日', '校园开放日', '开放日时间', '开放日地点', '开放日什么时候', '开放日在哪里', '开放日去哪', '开放日体验'],
+        patterns: ['社团开放日是什么时候', '开放日是什么时候', '开放日在哪里', '开放日在哪', '开放日地点在哪', '开放日几点', '开放日几点开始', '开放日有什么活动', '开放日可以体验什么', '开放日能做什么', '开放日能去吗', '开放日可以干嘛'],
+        answers: ['📣 社团开放日就在本周三（12 月 23 日）～\n地点：学校高二楼综合实践活动室。\n想过去的同学都可以到场体验一下！']
       }
     ];
 
@@ -1413,6 +1436,14 @@
         return AI_HANDSOME_REPLY;
       }
 
+      // 问社长/副社长（或两位社长名字）拿过什么奖：ATC 季军和校内一等奖都是两位社长一起拿的
+      if (/(社长|罗俊淋|江俊锐)/.test(canon) &&
+          /(奖|获奖|荣誉|季军|殿军|冠军|名次|第几|成绩|拿过|得过|获得)/.test(canon)) {
+        for (let i = 0; i < AI_KB.length; i++) {
+          if (AI_KB[i].id === 'leader_awards') return aiPick(AI_KB[i].answers);
+        }
+      }
+
       // 提到社团成员名字时，直接说出对方身份/职位
       if (/罗俊淋/.test(canon) && /江俊锐/.test(canon)) {
         return '我们社长是罗俊淋，副社长是江俊锐～ 两人都兼技术部部长，罗俊淋还是我们社最帅的人，主要折腾球型无人机和机器人搭建，江俊锐也是球型无人机、机器人方向，还做前端开发。';
@@ -1443,8 +1474,15 @@
         }
       }
 
-      // 近日资讯：问新闻 / 动态 / 通知 / 近况 / 近一年获奖项目，统一按资讯页内容回答
-      const AI_NEWS_HIT = /(近日资讯|今日资讯|最新资讯|近期资讯|社团资讯|资讯|新闻|动态|喜报|最新消息|最新通知|最近消息|最近通知|最近发生|发生了什么|新鲜事|近况|公告|通知|活动预告)/.test(canon) ||
+      // 社团开放日：直接回答开放日的时间与地点
+      if (/开放日/.test(canon)) {
+        for (let i = 0; i < AI_KB.length; i++) {
+          if (AI_KB[i].id === 'open_day') return aiPick(AI_KB[i].answers);
+        }
+      }
+
+      // 近期资讯：问新闻 / 动态 / 通知 / 近况 / 近一年获奖项目，统一按资讯页内容回答
+      const AI_NEWS_HIT = /(近期资讯|今日资讯|最新资讯|近期资讯|社团资讯|资讯|新闻|动态|喜报|最新消息|最新通知|最近消息|最近通知|最近发生|发生了什么|新鲜事|近况|公告|通知|活动预告|颁奖|仪式|小喇叭|开放日|社团开放日|奖牌实拍|奖牌照片)/.test(canon) ||
         /(近一年|今年|最近|近期).{0,6}(获奖项目|获奖名单)/.test(canon) ||
         /(?:最近|近期|近来).{0,8}(?:社团|科技社|社里|你们).{0,8}(?:怎么样|如何|情况|动静|消息|新闻|动态|发生)/.test(canon) ||
         /(?:社团|科技社|社里|你们).{0,8}(?:最近|近期|近来).{0,8}(?:怎么样|如何|情况|动静|消息|新闻|动态|发生)/.test(canon);
@@ -1568,6 +1606,10 @@
     let aiOpen = false;
     let aiReplying = false;
     let aiHasWelcome = false;
+    // 打开面板时把视口尺寸记下来并锁定面板高度（像素），键盘弹出时只平移不改大小
+    let aiRefVh = window.innerHeight || 0;
+    let aiRefVw = window.innerWidth || 0;
+    let aiLockedH = 0;
 
     function aiScrollToBottom() {
       if (aiChatMessages) {
@@ -1611,8 +1653,114 @@
       return row;
     }
 
+    const aiIsTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const aiIsNarrow = () => aiIsTouch() || window.innerWidth <= 768;
+
+    // 按当前视口锁定面板高度（px），之后键盘弹出/视口变矮都不再改变面板尺寸
+    function aiLockChatSize() {
+      aiRefVh = window.innerHeight || 0;
+      aiRefVw = window.innerWidth || 0;
+      if (!aiIsNarrow()) {
+        aiLockedH = 0;
+        aiChatPanel.style.height = '';
+        aiChatPanel.style.maxHeight = '';
+        return;
+      }
+      const h = Math.min(560, Math.round(aiRefVh * 0.7));
+      aiLockedH = h;
+      aiChatPanel.style.height = h + 'px';
+      aiChatPanel.style.maxHeight = h + 'px';
+    }
+
+    // 键盘弹出时：面板尺寸保持不变，只把整块面板平移到键盘正上方，
+    // 既不被键盘遮挡，也不会像以前那样被压扁导致聊天内容显示不全
+    function aiSyncKeyboard() {
+      if (!aiOpen || !aiLockedH) {
+        aiChatPanel.classList.remove('kb-open');
+        aiChatPanel.style.bottom = '';
+        return;
+      }
+      const vv = window.visualViewport;
+      const layoutShrunk = window.innerHeight < aiRefVh - 80;
+      const visualShrunk = !!(vv && vv.height < aiRefVh - 80);
+      let availH = aiLockedH;
+      let nextBottom = '';
+      if (layoutShrunk) {
+        // Android / 微信 X5：键盘把布局视口压矮，面板底边贴键盘上沿
+        availH = window.innerHeight - 16;
+        nextBottom = '8px';
+      } else if (visualShrunk) {
+        // iOS：布局视口不变，键盘盖在视觉视口上，按可视区底部算偏移
+        const above = Math.max(0, aiRefVh - (vv.offsetTop || 0) - vv.height);
+        availH = vv.height - 16;
+        nextBottom = Math.round(above + 8) + 'px';
+      }
+      if (availH < 260) availH = 260; // 极端小屏兜底
+      // 有键盘时：面板贴键盘上方、高度按剩余空间收齐（快捷问题条保留只收紧间距，
+      // 9 个提示词都在）；没键盘时恢复打开时锁定的尺寸
+      const h = nextBottom ? Math.min(aiLockedH, Math.round(availH)) : aiLockedH;
+      aiChatPanel.classList.toggle('kb-open', !!nextBottom);
+      aiChatPanel.style.height = h + 'px';
+      aiChatPanel.style.maxHeight = h + 'px';
+      aiChatPanel.style.bottom = nextBottom;
+    }
+
+    function aiOnViewport() {
+      if (!aiOpen) {
+        // 面板没开时跟着当前视口记录基准尺寸（横竖屏切换也不会残留旧值）
+        aiRefVh = window.innerHeight || 0;
+        aiRefVw = window.innerWidth || 0;
+        return;
+      }
+      const cw = window.innerWidth || 0;
+      if (Math.abs(cw - aiRefVw) > 40) {
+        // 横竖屏切换/旋转：按新视口重新锁定尺寸
+        aiLockChatSize();
+      }
+      aiSyncKeyboard();
+    }
+
+    // ============ 进站提示卡片：社团开放日（显示约 10 秒后自动消失） ============
+    const aiVoiceToast = document.getElementById('aiVoiceToast');
+    const aiVoiceBody = document.getElementById('aiVoiceBody');
+    const aiVoiceClose = document.getElementById('aiVoiceClose');
+    let aiVoiceHideTimer = 0;
+    function hideAiVoiceToast() {
+      if (!aiVoiceToast) return;
+      if (aiVoiceHideTimer) {
+        clearTimeout(aiVoiceHideTimer);
+        aiVoiceHideTimer = 0;
+      }
+      aiVoiceToast.classList.remove('show');
+    }
+    function showAiVoiceToast() {
+      if (!aiVoiceToast || aiOpen) return;
+      aiVoiceToast.classList.add('show');
+      if (aiVoiceHideTimer) clearTimeout(aiVoiceHideTimer);
+      aiVoiceHideTimer = setTimeout(hideAiVoiceToast, 10000);
+    }
+    if (aiVoiceToast) {
+      // 进页面约 0.9 秒后滑入，显示 10 秒后自动消失
+      setTimeout(showAiVoiceToast, 900);
+      if (aiVoiceClose) {
+        aiVoiceClose.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideAiVoiceToast();
+        });
+      }
+      if (aiVoiceBody) {
+        aiVoiceBody.addEventListener('click', () => {
+          hideAiVoiceToast();
+          if (!aiOpen) openAiChat();
+          setTimeout(() => askAi('社团开放日是什么时候？地点在哪？', true), 420);
+        });
+      }
+    }
+
     function openAiChat() {
       aiOpen = true;
+      hideAiVoiceToast();
+      aiLockChatSize();
       aiChatPanel.classList.add('active');
       aiChatPanel.setAttribute('aria-hidden', 'false');
       aiAssistantBtn.classList.add('is-open');
@@ -1621,6 +1769,7 @@
         aiHasWelcome = true;
         aiAddMessage(AI_WELCOME, 'bot');
       }
+      aiSyncKeyboard();
       setTimeout(() => {
         if (aiChatInput) aiChatInput.focus();
       }, 260);
@@ -1628,13 +1777,16 @@
 
     function closeAiChat() {
       aiOpen = false;
+      aiLockedH = 0;
+      aiChatPanel.style.height = '';
+      aiChatPanel.style.maxHeight = '';
+      aiChatPanel.style.bottom = '';
+      aiChatPanel.classList.remove('kb-open');
       aiChatPanel.classList.remove('active');
       aiChatPanel.setAttribute('aria-hidden', 'true');
       aiAssistantBtn.classList.remove('is-open');
       aiAssistantBtn.setAttribute('aria-expanded', 'false');
     }
-
-    const aiIsTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
     function askAi(raw, fromChip) {
       const q = String(raw || '').trim();
@@ -1709,14 +1861,45 @@
         aiScrollToBottom();
       });
     };
+    window.addEventListener('resize', aiOnViewport);
     window.addEventListener('resize', aiKeepBottom);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(aiOnViewport, 150);
+      setTimeout(aiOnViewport, 420);
+    });
     if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', aiSyncKeyboard);
       window.visualViewport.addEventListener('resize', aiKeepBottom);
+      // iOS 键盘弹出时可视区会平移，跟着重新贴合键盘上沿
+      window.visualViewport.addEventListener('scroll', aiSyncKeyboard);
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && aiOpen) closeAiChat();
     });
   }
+
+  // ============ 近期资讯：颁奖仪式过了 12 月 21 日自动切换为「已举行」 ============
+  // data-held-at 为切换时间点（2026-12-22 00:00 北京时间），到点后标题/标签/正文自动换成「已举行」版本
+  (function initCeremonyState() {
+    const card = document.getElementById('news-ceremony');
+    if (!card) return;
+    const heldAt = new Date(card.getAttribute('data-held-at') || '2026-12-22T00:00:00+08:00').getTime();
+    const updateCeremonyState = function (now) {
+      const t = now ? new Date(now).getTime() : Date.now();
+      const held = !isNaN(t) && t >= heldAt;
+      card.classList.toggle('is-held', held);
+      const items = card.querySelectorAll('[data-held]');
+      for (let i = 0; i < items.length; i++) {
+        const el = items[i];
+        if (!el.hasAttribute('data-default')) el.setAttribute('data-default', el.textContent);
+        el.textContent = held ? el.getAttribute('data-held') : el.getAttribute('data-default');
+      }
+    };
+    updateCeremonyState();
+    window.qdUpdateCeremonyState = updateCeremonyState;
+    // 页面一直开着跨过零点时，每分钟再检查一次
+    setInterval(updateCeremonyState, 60000);
+  })();
 
 })();

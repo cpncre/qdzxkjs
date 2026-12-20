@@ -26,7 +26,7 @@
 <meta itemprop="description" content="钱东中学科技社加入我们：招新状态、加入流程、固定活动时间与联系方式，一页看完。">
 <meta itemprop="image" content="https://qdzxkjs.top/images/share-cover.jpg?v=2">
 <link rel="image_src" href="https://qdzxkjs.top/images/share-cover.jpg?v=2">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -43,7 +43,7 @@
     </div>
     <div class="nav-tabs" role="navigation" aria-label="页面切换">
       <a href="index.html" class="nav-tab">首页</a>
-      <a href="news.html" class="nav-tab">近日资讯</a>
+      <a href="news.html" class="nav-tab">近期资讯</a>
       <a href="join.html" class="nav-tab active" aria-current="page">加入我们</a>
     </div>
   </div>
@@ -63,19 +63,19 @@
       <div class="notice-card">
         <div class="notice-head">
           <span class="notice-badge">招新通知</span>
-          <h3>📋 近期暂时没有招新需求</h3>
-          <p class="notice-sub">后续<b>如果有招新</b>，会第一时间在「近日资讯」页发布通知～</p>
+          <h3>📋 近期有招新计划，人数待定</h3>
+          <p class="notice-sub"><b>招新人数和具体安排</b>确定后，会第一时间在「近期资讯」页发布通知～</p>
         </div>
         <ul class="notice-list">
-          <li><span class="notice-key">当前状态</span><span class="notice-val">近期暂时没有招新需求</span></li>
-          <li><span class="notice-key">后续安排</span><span class="notice-val">如果有招新，会在「近日资讯」页更新通知</span></li>
+          <li><span class="notice-key">当前状态</span><span class="notice-val">近期有招新计划，招新人数待定</span></li>
+          <li><span class="notice-key">后续安排</span><span class="notice-val">招新人数和报名安排确定后，会在「近期资讯」页更新通知</span></li>
           <li><span class="notice-key">咨询方式</span><span class="notice-val">有疑问可以发邮件到 qq13413406981@outlook.com 咨询</span></li>
         </ul>
         <div class="notice-actions">
           <a class="btn btn-primary" href="mailto:qq13413406981@outlook.com">发邮件咨询</a>
-          <a class="btn btn-secondary" href="news.html">看看近日资讯</a>
+          <a class="btn btn-secondary" href="news.html">看看近期资讯</a>
         </div>
-        <p class="notice-foot">招新信息请以「近日资讯」页通知为准；有疑问也可以直接问右下角的 AI 小助手「林智浩」～</p>
+        <p class="notice-foot">招新信息请以「近期资讯」页通知为准；有疑问也可以直接问右下角的 AI 小助手「林智浩」～</p>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 钱东中学科技社. All Rights Reserved. | 用 ❤️ 和代码构建 | 由 DeepSeek V4 Flash 辅助生成</p>
+    <p>© 2026 钱东中学科技社. All Rights Reserved. | 用 ❤️ 和代码构建 | 由 DeepSeek 4.1 Flash 辅助生成</p>
   </div>
 </footer>
 
@@ -257,6 +257,15 @@
   </span>
 </button>
 
+<!-- 进站提示卡片：社团开放日（约 10 秒后自动消失） -->
+<div class="ai-voice-toast" id="aiVoiceToast" role="status" aria-live="polite">
+  <button class="ai-voice-body" id="aiVoiceBody" type="button" aria-label="查看社团开放日详情">
+    <span class="ai-voice-title"><span class="ai-voice-ico" aria-hidden="true">📣</span>社团开放日 · <b>本周三（12 月 23 日）</b></span>
+    <span class="ai-voice-desc">地点：<b>高二楼综合实践活动室</b>，想去的同学都可以到场体验～</span>
+  </button>
+  <button class="ai-voice-close" id="aiVoiceClose" type="button" aria-label="关闭语音提示">✕</button>
+</div>
+
 <!-- AI 助手对话面板 -->
 <section class="ai-chat-panel" id="aiChatPanel" role="dialog" aria-modal="false" aria-label="AI 助手 林智浩" aria-hidden="true">
   <header class="ai-chat-header">
@@ -280,7 +289,7 @@
     <button type="button" class="ai-chip" data-q="拿过哪些奖？">拿过哪些奖？</button>
     <button type="button" class="ai-chip" data-q="平时做什么？">平时做什么？</button>
     <button type="button" class="ai-chip" data-q="社团费多少？">社团费多少？</button>
-    <button type="button" class="ai-chip" data-q="近日资讯有什么？">近日资讯</button>
+    <button type="button" class="ai-chip" data-q="近期资讯有什么？">近期资讯</button>
   </div>
   <form class="ai-chat-form" id="aiChatForm" autocomplete="off">
     <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="问问林智浩，比如：怎么加入？" maxlength="120" aria-label="输入你的问题">
@@ -293,6 +302,6 @@
   </form>
 </section>
 
-<script src="script.js?v=50"></script>
+<script src="script.js?v=66"></script>
 </body>
 </html>
