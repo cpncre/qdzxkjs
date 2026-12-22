@@ -30,6 +30,9 @@
     return new Date(s);
   }
 
+  // 活动开始前的记录（如提前上传的测试照片）不显示，不计入状态判断
+  var startMs = parseTime(data.eventStart).getTime();
+
   // 统一按北京时间显示
   function bjParts(d) {
     var bj = new Date(d.getTime() + 8 * 3600 * 1000);
@@ -48,6 +51,8 @@
     return { p: p, t: parseTime(p.time), i: i };
   }).filter(function (o) {
     return !isNaN(o.t.getTime());
+  }).filter(function (o) {
+    return isNaN(startMs) || o.t.getTime() >= startMs;
   }).sort(function (a, b) {
     return (b.t - a.t) || (a.i - b.i); // 新的在上；同一时间戳内按上传先后顺序
   }).forEach(function (o) {
@@ -104,9 +109,10 @@
   function updateState() {
     var now = new Date();
     var end = parseTime(data.eventEnd);
+    // 开放日开始前，或还没有活动当天的现场图文 → 暂未开始：展示社团特色
+    var started = isNaN(startMs) || now.getTime() >= startMs;
 
-    // 还没有任何现场图文 → 暂未开始：展示社团特色
-    if (!groups.length) {
+    if (!started || !groups.length) {
       if (statusEl) statusEl.setAttribute('data-state', 'pending');
       if (statusText) statusText.textContent = '暂未开始';
       if (statusTitle) statusTitle.textContent = '社团开放日图文直播暂未开始';
