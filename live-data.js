@@ -18,8 +18,39 @@
 window.QD_LIVE_DATA = {
   // 开放日开始时间（之前一律显示「暂未开始」，此前的记录不显示）
   eventStart: '2026-12-23T00:00:00+08:00',
-  // 开放日结束时间（之后状态显示「直播已结束」）
-  eventEnd: '2026-12-23T23:59:00+08:00',
+  // 开放日结束时间（之后状态显示「直播已结束」并展示下方 wrapUp 文案）
+  eventEnd: '2026-12-23T18:15:00+08:00',
+  // 活动结束后的收官文案（直播已结束状态显示在页面上）
+  wrapUp: '今天下午的社团开放日进行得十分顺利，感谢每一位到场的同学，也感谢台前幕后一直忙碌的社团成员！无人机、ATC 机器人、VR 眼镜和搭建体验区前都围满了跃跃欲试的身影，大家的笑声和惊叹声就是最好的反馈。图文直播到这里就结束啦，没赶上现场的同学可以翻翻上面的照片回看；科技社的故事还在继续，我们下次活动见～',
   posts: [
+    {
+      time: '2026-12-23T17:25',
+      title: '体验不停歇：VR 与机器人搭建依旧热闹',
+      text: '17:25，各个体验区依然人气满满：VR 眼镜前，同学们戴上头显、握起手柄，沉浸在虚拟世界里；ATC 机器人搭建桌前，大家对照图纸挑选、拼装零件，一旁还有同学守在场地边看得入神。动手体验的快乐，写在每个人脸上。',
+      images: ['images/live/live-20261223-1725-1.jpg', 'images/live/live-20261223-1725-2.jpg', 'images/live/live-20261223-1725-3.jpg', 'images/live/live-20261223-1725-4.jpg', 'images/live/live-20261223-1725-5.jpg', 'images/live/live-20261223-1725-6.jpg']
+    },
+    {
+      time: '2026-12-23T17:05',
+      title: 'VR 沉浸体验、机器人拼装，现场精彩继续',
+      text: '17:05，体验区热度不减：VR 眼镜前，同学们戴上头显、握着手柄，沉浸在虚拟世界里；ATC 机器人搭建桌前，大家对照图纸挑选零件、动手拼装；充气场地里，手握遥控器的同学正专注操控无人机。大屏上还同步播放着现场图文直播，一起感受科技的魅力！',
+      images: ['images/live/live-20261223-1705-1.jpg', 'images/live/live-20261223-1705-2.jpg', 'images/live/live-20261223-1705-3.jpg', 'images/live/live-20261223-1705-4.jpg', 'images/live/live-20261223-1705-5.jpg', 'images/live/live-20261223-1705-6.jpg', 'images/live/live-20261223-1705-7.jpg', 'images/live/live-20261223-1705-8.jpg', 'images/live/live-20261223-1705-9.jpg', 'images/live/live-20261223-1705-10.jpg']
+    },
+    {
+      time: '2026-12-23T16:45',
+      title: '无人机穿环、VR 体验，体验区人气不减',
+      text: '16:45，体验区依旧人气不减：充气场地里，同学们握着遥控器，操控无人机穿过一个个圆环；ATC 机器人沿着赛道稳稳前行；VR 眼镜前，同学们轮流戴上头显、举着手柄探索虚拟世界；搭建桌前，也有人低头照着图纸拼装。亲手试一试，科技原来这么有意思。',
+      images: ['images/live/live-20261223-1645-1.jpg', 'images/live/live-20261223-1645-2.jpg', 'images/live/live-20261223-1645-3.jpg', 'images/live/live-20261223-1645-4.jpg', 'images/live/live-20261223-1645-5.jpg', 'images/live/live-20261223-1645-6.jpg', 'images/live/live-20261223-1645-7.jpg', 'images/live/live-20261223-1645-8.jpg']
+    },
+    {
+      time: '2026-12-23T16:35',
+      title: '体验环节开始啦，同学们轮番上手',
+      text: '体验环节开始啦！ATC 机器人操作区里，同学们围在场边看小车沿轨迹行进；VR 眼镜体验区前，大家轮流戴上头显、拿起手柄；充气场地边也排起了队，跃跃欲试的同学一个接一个。亲手玩一把，科技原来这么好玩。',
+      images: ['images/live/live-20261223-1635-1.jpg', 'images/live/live-20261223-1635-2.jpg', 'images/live/live-20261223-1635-3.jpg', 'images/live/live-20261223-1635-4.jpg', 'images/live/live-20261223-1635-5.jpg', 'images/live/live-20261223-1635-6.jpg', 'images/live/live-20261223-1635-7.jpg', 'images/live/live-20261223-1635-8.jpg']
+    },
+    {
+      time: '2026-12-23T13:30',
+      title: '场地已布置完毕，欢迎大家的到来',
+      images: ['images/live/live-20261223-1330-1.jpg', 'images/live/live-20261223-1330-2.jpg', 'images/live/live-20261223-1330-3.jpg', 'images/live/live-20261223-1330-4.jpg', 'images/live/live-20261223-1330-5.jpg']
+    },
   ]
 };

@@ -4084,6 +4084,7 @@ body::after {
   max-width: 760px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   text-align: left;
@@ -4172,6 +4173,18 @@ body::after {
   color: var(--text-muted);
   margin-top: 3px;
 }
+/* 状态框底部小字提示：下载保存请先放大查看原图 */
+.live-status-note {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: -4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0.2px;
+  color: var(--text-muted);
+}
 .live-section {
   padding: 44px 40px;
 }
@@ -4245,6 +4258,42 @@ body::after {
 }
 .live-pre-note[hidden] {
   display: none;
+}
+/* 直播结束后的收官文案卡 */
+.live-wrapup-section[hidden] {
+  display: none;
+}
+.live-wrapup-card {
+  padding: 24px 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.12), rgba(0, 212, 255, 0.07));
+  border: 1px solid rgba(46, 204, 113, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.live-wrapup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #5ef2a0;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+.live-wrapup-title {
+  margin: 12px 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--text-primary);
+}
+.live-wrapup-text {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text-secondary);
 }
 .live-cta {
   margin-top: 26px;
@@ -4383,13 +4432,37 @@ body::after {
   overflow: hidden;
   background: #0b111d;
   cursor: zoom-in;
+  touch-action: manipulation;
+}
+.live-img-btn {
+  position: relative;
 }
 .live-img-btn img {
   display: block;
   width: 100%;
   height: auto;
   background: #0b111d;
-  transition: transform 0.35s ease;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+/* 懒加载：图片进入视口附近才真正加载，加载前用 16:9 占位避免跳动 */
+.live-img-btn img.live-lazy-img:not(.is-loaded) {
+  aspect-ratio: 16 / 9;
+  opacity: 0;
+  background: linear-gradient(100deg, #0b111d 30%, #131d30 50%, #0b111d 70%);
+  background-size: 200% 100%;
+  animation: liveImgShimmer 1.4s linear infinite;
+}
+.live-img-btn img.live-lazy-img.is-loaded {
+  opacity: 1;
+  animation: none;
+}
+.live-img-btn img.live-lazy-img.is-error {
+  opacity: 0.35;
+  animation: none;
+}
+@keyframes liveImgShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
 }
 .live-post-imgs.single .live-img-btn img {
   max-height: 620px;
@@ -4411,6 +4484,11 @@ body::after {
   background: rgba(3, 7, 15, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  /* 禁止在灯箱上触发浏览器原生双指/双击缩放，避免把背后的页面一起放大 */
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .live-lightbox.open {
   display: flex;
@@ -4420,6 +4498,136 @@ body::after {
   max-height: 88vh;
   border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  /* 放大/拖动用 transform 实现，灯箱外的网页不会被带着缩放 */
+  transform-origin: center center;
+  transition: transform 0.22s ease;
+  will-change: transform;
+}
+.live-lightbox img.no-zoom-anim {
+  transition: none;
+}
+/* 大图打开时锁住背后页面滚动/回弹 */
+html.live-lightbox-open,
+html.live-lightbox-open body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+.live-lightbox-count {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 16, 28, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  pointer-events: none;
+}
+.live-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 16, 28, 0.58);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.live-lightbox-nav.prev { left: 14px; }
+.live-lightbox-nav.next { right: 14px; }
+.live-lightbox-nav:hover {
+  background: rgba(0, 212, 255, 0.24);
+  border-color: rgba(0, 212, 255, 0.6);
+}
+.live-lightbox-nav.is-disabled {
+  opacity: 0.22;
+  pointer-events: none;
+}
+.live-lightbox.single-image .live-lightbox-nav,
+.live-lightbox.single-image .live-lightbox-count {
+  display: none;
+}
+.live-lightbox-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+.live-lightbox-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 22px;
+  font-family: inherit;
+  line-height: 1.2;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 212, 255, 0.55);
+  background: rgba(0, 212, 255, 0.14);
+  color: #eaf9ff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.live-lightbox-dl:hover {
+  background: rgba(0, 212, 255, 0.26);
+  border-color: rgba(0, 212, 255, 0.85);
+}
+.live-lightbox-dl.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.live-lightbox-dl.is-done {
+  border-color: rgba(46, 204, 113, 0.6);
+  background: rgba(46, 204, 113, 0.16);
+  color: #a9f3c6;
+}
+.live-lightbox-dl.is-error {
+  border-color: rgba(255, 107, 107, 0.6);
+  background: rgba(255, 107, 107, 0.14);
+  color: #ffc9c9;
+}
+.live-lightbox-save {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(10, 16, 28, 0.72);
+  color: #f2f7ff;
+}
+.live-lightbox-save:hover {
+  border-color: rgba(0, 212, 255, 0.6);
+  background: rgba(0, 212, 255, 0.18);
 }
 .live-lightbox-close {
   position: absolute;
@@ -4494,11 +4702,70 @@ body::after {
   .live-cta {
     padding: 18px 16px;
   }
+  .live-wrapup-card {
+    padding: 18px 16px;
+  }
+  .live-wrapup-title {
+    font-size: 18px;
+  }
+  .live-wrapup-text {
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+}
+@media (max-width: 640px) {
+  .live-lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+  .live-lightbox-nav.prev { left: 8px; }
+  .live-lightbox-nav.next { right: 8px; }
+  .live-lightbox-actions { bottom: 16px; }
+  .live-lightbox-count { top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .live-entry-dot,
-  .live-status[data-state="live"] .live-status-dot {
+  .live-status[data-state="live"] .live-status-dot,
+  .live-img-btn img.live-lazy-img:not(.is-loaded) {
     animation: none;
   }
 }
 /* === 开放日图文直播页样式结束 === */
+
+/* ---------- SEO：视觉隐藏但可被读屏/搜索引擎读取 ---------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* 页脚站内导航（关键词锚文本 + 全站互联） */
+.footer-site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.footer-site-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-site-links a:hover {
+  color: var(--text-primary);
+}
+@media (max-width: 640px) {
+  .footer-site-links {
+    gap: 4px 12px;
+    font-size: 12px;
+  }
+}

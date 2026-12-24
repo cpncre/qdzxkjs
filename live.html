@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>社团开放日图文直播｜钱东中学科技社</title>
-<meta name="description" content="钱东中学科技社社团开放日图文直播：本周三（12月23日）下午放学后，高二楼综合实践活动室，现场照片按上传时间更新。">
+<meta name="description" content="钱东中学科技社社团开放日图文直播回顾：12月23日下午放学后在学校高二楼综合实践活动室举行，无人机、ATC机器人、VR眼镜与搭建体验现场照片按时间回看。">
 <meta name="theme-color" content="#0a0e17">
+<link rel="canonical" href="https://qdzxkjs.top/live.html">
 
 <!-- Open Graph / 社交与微信分享卡片 -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="钱东中学科技社">
+<meta property="og:site_name" content="钱东中学科技社官网">
 <meta property="og:title" content="社团开放日图文直播｜钱东中学科技社">
 <meta property="og:description" content="本周三（12月23日）下午放学后，高二楼综合实践活动室，社团开放日现场图文按上传时间更新。">
 <meta property="og:url" content="https://qdzxkjs.top/live.html">
@@ -26,10 +27,48 @@
 <meta itemprop="description" content="本周三（12月23日）下午放学后，高二楼综合实践活动室，社团开放日现场图文按上传时间更新。">
 <meta itemprop="image" content="https://qdzxkjs.top/images/share-cover.jpg?v=2">
 <link rel="image_src" href="https://qdzxkjs.top/images/share-cover.jpg?v=2">
-<link rel="stylesheet" href="style.css?v=83">
+<link rel="stylesheet" href="style.css?v=92">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "钱东中学科技社",
+          "item": "https://qdzxkjs.top/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "社团开放日图文直播",
+          "item": "https://qdzxkjs.top/live.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://qdzxkjs.top/live.html#webpage",
+      "url": "https://qdzxkjs.top/live.html",
+      "name": "社团开放日图文直播｜钱东中学科技社",
+      "description": "钱东中学科技社社团开放日图文直播回顾：12月23日下午放学后在学校高二楼综合实践活动室举行，无人机、ATC机器人、VR眼镜与搭建体验现场照片按时间回看。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://qdzxkjs.top/#website"
+      },
+      "about": {
+        "@id": "https://qdzxkjs.top/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -50,6 +89,8 @@
 </nav>
 
 <main class="live-page">
+  <h1 class="sr-only">钱东中学科技社社团开放日图文直播回顾</h1>
+
   <section class="live-hero" id="live-top">
     <div class="section-header">
       <div class="section-tag">OPEN DAY / 社团开放日</div>
@@ -63,6 +104,17 @@
       </div>
       <div class="live-status-info">
         <p class="live-status-title" id="liveStatusTitle">社团开放日图文直播暂未开始</p>
+      </div>
+      <p class="live-status-note">如要下载保存照片，请点击放大查看原图后再进行保存转发。</p>
+    </div>
+  </section>
+
+  <section class="live-section live-wrapup-section" id="live-wrapup" hidden>
+    <div class="live-wrap">
+      <div class="live-wrapup-card">
+        <span class="live-wrapup-badge">🎉 活动圆满收官</span>
+        <h3 class="live-wrapup-title">社团开放日图文直播到此结束</h3>
+        <p class="live-wrapup-text" id="liveWrapupText"></p>
       </div>
     </div>
   </section>
@@ -155,6 +207,12 @@
     </div>
   </div>
   <div class="footer-bottom">
+    <nav class="footer-site-links" aria-label="站内导航">
+      <a href="index.html">钱东中学科技社首页</a>
+      <a href="news.html">近期资讯与获奖动态</a>
+      <a href="join.html">加入钱东中学科技社</a>
+      <a href="live.html">社团开放日图文直播</a>
+    </nav>
     <p>© 2026 钱东中学科技社. All Rights Reserved. | 用 ❤️ 和代码构建 | 由 DeepSeek 4.1 Flash 辅助生成</p>
   </div>
 </footer>
@@ -162,10 +220,22 @@
 <!-- 图片大图预览 -->
 <div class="live-lightbox" id="liveLightbox" role="dialog" aria-modal="true" aria-label="查看大图">
   <button class="live-lightbox-close" id="liveLightboxClose" type="button" aria-label="关闭大图">✕</button>
+  <span class="live-lightbox-count" id="liveLightboxCount" aria-live="polite"></span>
+  <button class="live-lightbox-nav prev" id="liveLightboxPrev" type="button" aria-label="上一张">‹</button>
+  <button class="live-lightbox-nav next" id="liveLightboxNext" type="button" aria-label="下一张">›</button>
   <img id="liveLightboxImg" alt="社团开放日现场照片">
+  <div class="live-lightbox-actions">
+    <button class="live-lightbox-dl live-lightbox-view" id="liveLightboxDl" type="button" title="在灯箱中加载 4K 高清原图">
+      <span class="live-lightbox-dl-text">查看原图</span>
+    </button>
+    <a class="live-lightbox-dl live-lightbox-save" id="liveLightboxSave" href="#" download title="保存 4K 高清原图到设备">
+      <span class="live-lightbox-dl-ico" aria-hidden="true">⬇</span>
+      <span class="live-lightbox-dl-text">保存原图</span>
+    </a>
+  </div>
 </div>
 
-<script src="live-data.js?v=82"></script>
-<script src="live.js?v=81"></script>
+<script src="live-data.js?v=99"></script>
+<script src="live.js?v=90"></script>
 </body>
 </html>
