@@ -1,0 +1,651 @@
+{
+  "source": "https://qdzxkjs.top/",
+  "mirrored_at": "2026-12-26T11:40:08+0800",
+  "totals": {
+    "files": 105,
+    "bytes": 217222535
+  },
+  "files": {
+    "images/about.jpg": {
+      "url": "https://qdzxkjs.top/images/about.jpg",
+      "bytes": 121632,
+      "sha256": "4b7b06d67d7c5bbf5c8ad13a537b4dbd269cf8de749aaccd14b5603fbb875bc8",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-1.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-1.jpg",
+      "bytes": 204578,
+      "sha256": "2d160a4ccec9a3ee54c9b5f07ff7ab35a58cf00d324d90a7617e32c6b996ccc2",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-2.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-2.jpg",
+      "bytes": 89194,
+      "sha256": "2fbd002c7e4ca7333dc2ce2db58a33b0d0411f06dd3c352a2e23e145602f67c3",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-3.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-3.jpg",
+      "bytes": 150055,
+      "sha256": "1000499bf1dc3c85c7d9165347271d6bb7c04c74fd388234e1bdcecfe743999a",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-4.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-4.jpg",
+      "bytes": 94330,
+      "sha256": "dfadad10c4d67979cb8e13326580f9a2ee5770d07ccdebb9fd8e5314c4d5720f",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-5.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-5.jpg",
+      "bytes": 97112,
+      "sha256": "c7eb600313cf64828f2ad7f32636b3fe134d68238b87eba5b33e62ef3abb815e",
+      "content_type": "image/jpeg"
+    },
+    "images/activity-6.jpg": {
+      "url": "https://qdzxkjs.top/images/activity-6.jpg",
+      "bytes": 103218,
+      "sha256": "00bf8e534e9ba4f765d3ead7914c93a7601faeac2921ae941097cc311ad46987",
+      "content_type": "image/jpeg"
+    },
+    "images/award-ceremony-20261221.jpg": {
+      "url": "https://qdzxkjs.top/images/award-ceremony-20261221.jpg",
+      "bytes": 107789,
+      "sha256": "dbbb5c7358c8fca5fceef63406f7343e29cb930cfd060e7855a97fe91f969c3b",
+      "content_type": "image/jpeg"
+    },
+    "images/award-medal-202612.jpg": {
+      "url": "https://qdzxkjs.top/images/award-medal-202612.jpg",
+      "bytes": 157978,
+      "sha256": "bb44e79e1b9ba609fdf5b132d0d32f9e5df593dba46df0a15e184a0ea5673700",
+      "content_type": "image/jpeg"
+    },
+    "images/jiangjunrui-avatar.jpg": {
+      "url": "https://qdzxkjs.top/images/jiangjunrui-avatar.jpg",
+      "bytes": 25838,
+      "sha256": "0ffa530d4a37ad8a2421841789c7377eddb3f90e20feb6b100312b08dbc21d10",
+      "content_type": "image/jpeg"
+    },
+    "images/linzhihao-avatar.jpg": {
+      "url": "https://qdzxkjs.top/images/linzhihao-avatar.jpg",
+      "bytes": 33555,
+      "sha256": "9af2c081d867259ef836909e50b15bae549f45dccf863323c694b0e2f8042034",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1330-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1330-1.jpg",
+      "bytes": 4837376,
+      "sha256": "9ea0de435c2f13092f6160f179ac740279c1645e557b26bf30e66ef32b2fadc2",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1330-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1330-2.jpg",
+      "bytes": 6352896,
+      "sha256": "33ead4ff1bdfe12fd35bda0df28cd8b92f7a6454e52c4889db4c175f4d246c2b",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1330-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1330-3.jpg",
+      "bytes": 4726784,
+      "sha256": "068a9a3f08a5ab8680a68af795d6c6219f9e27e2737028c08f9e22af73af1c6b",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1330-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1330-4.jpg",
+      "bytes": 6823936,
+      "sha256": "b574e5e2cb96901598b4f127c1c1e2af3cc0e4245705ea688a221933d08a750c",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1330-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1330-5.jpg",
+      "bytes": 5931008,
+      "sha256": "d1aeb7a62d040f8fa8a642d46635db4f8362339e8cd91439c6b709b7c63a3b53",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-1.jpg",
+      "bytes": 5681152,
+      "sha256": "672aba5b53992e93b36991ecb2c29dc336a3b161b8b2676b93c089c6ce031c11",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-2.jpg",
+      "bytes": 6004736,
+      "sha256": "87fb091efa932d5f33ea8601b01bbbfc66ed673e62e52be6c7de26a59578917f",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-3.jpg",
+      "bytes": 5603328,
+      "sha256": "cf8c7da145803ecb5cc8b48aa838c3d336584c01a468e8f838fcfa3e4171e5e0",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-4.jpg",
+      "bytes": 5099520,
+      "sha256": "b1376a05f4c21ee2f0c7c42e80b0d398e9692e98998ccf0cd03a2b84598d3678",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-5.jpg",
+      "bytes": 5754880,
+      "sha256": "879c85b36b8f49e479f3ca88412be2b142512ebf28b233baa17fb277737e85ee",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-6.jpg",
+      "bytes": 5771264,
+      "sha256": "921bff8f95665caa716833ecf54c10cba1554786b6e35df35fe21e8fdaba4fae",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-7.jpg",
+      "bytes": 4640768,
+      "sha256": "8201406017154cd78ee8d5c07d40f6bb0571de11715e389af00bc106f24000ab",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1635-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1635-8.jpg",
+      "bytes": 5750784,
+      "sha256": "9dd28bfe385d3c2da26df3107da0d9e6b7dd5d29145613403d0e5d7bcab6340a",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-1.jpg",
+      "bytes": 5693440,
+      "sha256": "62fb1bae1b936521f133f411aebec9303377354fd9307b94c2e68c1c36ae80b1",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-2.jpg",
+      "bytes": 6647808,
+      "sha256": "ac17a7d4d34a75342b9159f2c89e46dad4d11e10feb9503c5a5ebefd4a5b1d55",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-3.jpg",
+      "bytes": 6643712,
+      "sha256": "2db7afa0a5f4ecba9d4834bdb8e334f05bbd4b193c3bd8d7d545c19b1a12c07f",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-4.jpg",
+      "bytes": 5480448,
+      "sha256": "92233e8cd7f9f7da3944e99991b4cafacfab0be5e88d2866c602e26c7bbae8be",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-5.jpg",
+      "bytes": 6103040,
+      "sha256": "d6ac76ba0f0dc40fbb53628bbc2b7e2262f22c5031fbc620092bc7108c9ec5e0",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-6.jpg",
+      "bytes": 5910528,
+      "sha256": "87f5bf0e5516d40b439545404c781acd74e9904dd24a6ca2703889debb3b83b7",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-7.jpg",
+      "bytes": 5017600,
+      "sha256": "a674290091267a6f47a277c60447a69c7b2c8f1a3330202dddb600c19c5ab1df",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1645-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1645-8.jpg",
+      "bytes": 5320704,
+      "sha256": "4bb5a1eaba7f793541b6a09ea689f6bfb0d95eec4add0eb82823e2553d15d3e0",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-1.jpg",
+      "bytes": 4689920,
+      "sha256": "5777bbd6a82a6a92d4b784fdfc45dfb87b837c49b88634c43c74a0ea5e07c608",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-10.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-10.jpg",
+      "bytes": 4636672,
+      "sha256": "b3154de97d11d59491ce52b5280b66d0dfb7c3f276087667bf1a8c6f32e665d0",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-2.jpg",
+      "bytes": 5672960,
+      "sha256": "3db57cd96bde21037e7c2aa48d222fdf4f346d3db82abd8f2bea838b6353efaa",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-3.jpg",
+      "bytes": 5525504,
+      "sha256": "0392bc8f6677dde46776d6eb0aeb7dcae524360fb463e15d743507edcf542f58",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-4.jpg",
+      "bytes": 4808704,
+      "sha256": "65f37672f2e9b239a05bfb88e8cf5702d5e21e1404a57109c860c5c83bcc4c7c",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-5.jpg",
+      "bytes": 4759552,
+      "sha256": "504a5b93ad7ca5147d96479042681f6cc7a07fc034f01e6fc5c1f7d882fb1b56",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-6.jpg",
+      "bytes": 3796992,
+      "sha256": "9524f8474d3626339755d1974501888af026917af745849a80ed851f3cabbfbe",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-7.jpg",
+      "bytes": 4734976,
+      "sha256": "934c4562640dc62a383f605af0f87e356e6479250fcecf16f07046fcc8ff2db2",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-8.jpg",
+      "bytes": 4882432,
+      "sha256": "929d7e1ef24b719818096dbb9cb07c335968a96e8998450a924e0cd66bdd57fb",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1705-9.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1705-9.jpg",
+      "bytes": 4788224,
+      "sha256": "067b44e722728fcefdff11c855bd69e52bd16c1343ecff33f9d486861bee0cfb",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-1.jpg",
+      "bytes": 6336512,
+      "sha256": "457c831e7908998a7fe59d1b8a73a9859854896de61a3a821ecd08feab0ac908",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-2.jpg",
+      "bytes": 6475776,
+      "sha256": "e9a5bcc6c399aaf4051fb6a2264d58dddfcef949c85770b03cfa866e1902a2b1",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-3.jpg",
+      "bytes": 5484544,
+      "sha256": "db373bdf7978677f8d65c68c285593035f08c1b124c8d10f27224de632d01472",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-4.jpg",
+      "bytes": 6299648,
+      "sha256": "ff2d4a489049d34e3c90e25735e1d8e992834c8af2fe57ee49ed051d9d81924c",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-5.jpg",
+      "bytes": 4235264,
+      "sha256": "e816e4a15932a41d4ed40dc2a95f8556b99c89ef8c0fba509ea33b7722ecf284",
+      "content_type": "image/jpeg"
+    },
+    "images/live/live-20261223-1725-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/live-20261223-1725-6.jpg",
+      "bytes": 3911680,
+      "sha256": "0c98d445080c815904c3e840d7b13e473b423751584f6fcfbc7e23a435a476cd",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1330-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1330-1.jpg",
+      "bytes": 275576,
+      "sha256": "f3bd3d23f9bb82b881d1a4e144aa340a9a9394575038d87a406e27c384a77838",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1330-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1330-2.jpg",
+      "bytes": 485994,
+      "sha256": "0fe15a444dbd397bb52e8a331dd96bc248ef8a18a4876b3ec111cfa7b87e3d37",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1330-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1330-3.jpg",
+      "bytes": 244424,
+      "sha256": "de334fbc22456ad84507d3fa989988d5644f62b714aa6a37ec62ecc7ca2daf8b",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1330-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1330-4.jpg",
+      "bytes": 569207,
+      "sha256": "48f2d5294b976ce1163f6e8ec04fe416de189d7a7e64f4d962cdf14637cf41f6",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1330-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1330-5.jpg",
+      "bytes": 411130,
+      "sha256": "5a17f9f21ebab4414618d54da084badeb3c82c7529d2120cab069c16e15afda0",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-1.jpg",
+      "bytes": 425560,
+      "sha256": "b9ad0f81ed7e5f923de3324349e6fd3634131175eb35d01499d4a4888096f5b2",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-2.jpg",
+      "bytes": 433671,
+      "sha256": "09d09e7fc62de165262c44c76ce04758ed62fbd5f1987b5c0167cebbaaaada46",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-3.jpg",
+      "bytes": 395275,
+      "sha256": "ff298d263b3b54f82ed46a5385260a235201906aace2c81f9280d3a10e4fcfe4",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-4.jpg",
+      "bytes": 295342,
+      "sha256": "970be6d7a035fa125897232299f37779c6618c112c5df5fab7ec331aad30ee16",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-5.jpg",
+      "bytes": 411391,
+      "sha256": "2a9c12f98d993be0f17b5b7bccd979dbd9a2a14715cd95da3459b6953e00d789",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-6.jpg",
+      "bytes": 415836,
+      "sha256": "3a6169ba5985724bb7ef888aaa2c41a83e2f7d3824c65527013a57c0bae2f056",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-7.jpg",
+      "bytes": 277224,
+      "sha256": "541176ad8c7ceaaa5c650d3c3b9cd1999aa2a7511eb91539920885301576feec",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1635-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1635-8.jpg",
+      "bytes": 445623,
+      "sha256": "ca6f579f7d14c88a51b0b28ddfa280b600343ecf9ad55b5015172eeee93af279",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-1.jpg",
+      "bytes": 444416,
+      "sha256": "5a8bb1b3ba090e96bb23167ab8edc2ac9324f58a876798788cc414512247efd7",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-2.jpg",
+      "bytes": 529028,
+      "sha256": "ef3b37154c15bc1a189fbd0e0f8540a3fec7217cab88ce66741a659a1fc760ad",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-3.jpg",
+      "bytes": 529613,
+      "sha256": "b9424853c0de6d6ee5029aeaa7eb1110df38feb0f037c260475ecc83bed0b473",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-4.jpg",
+      "bytes": 392688,
+      "sha256": "7ed318c81190037eaffd0cc6faaa047d406ba7086c32eb85d876c710763fcc15",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-5.jpg",
+      "bytes": 439335,
+      "sha256": "a973b52435acec3690cd92d46133c0ff4c3d6562fea7940910f7e4c31067891a",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-6.jpg",
+      "bytes": 415919,
+      "sha256": "d9cab010fa172611a7022ed015841c3bf885259c404a0208561c57c5390e255d",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-7.jpg",
+      "bytes": 365702,
+      "sha256": "c2dd079fb7906b09d65f423b261970c69bae5e92d80a00ada2491f514a485b7a",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1645-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1645-8.jpg",
+      "bytes": 322668,
+      "sha256": "1a5ae21a9f290ac5428ceb6fa41c2b13a85296943fe4d09244919d04c6b82426",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-1.jpg",
+      "bytes": 272314,
+      "sha256": "ea2fa493c233b5fe9c7da9f3a2a704adf25c22b508addf143f3910b1a883de01",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-10.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-10.jpg",
+      "bytes": 337845,
+      "sha256": "52a5bb3a3b999eb38c65223103621ed06bc10eb9964a3156f4092acb1af9aa19",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-2.jpg",
+      "bytes": 393873,
+      "sha256": "02d3fceb0ec124925125cf4d1f0aae9e872c24d160262b25765df53ae590e5aa",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-3.jpg",
+      "bytes": 437219,
+      "sha256": "8635b1b7a4978e92b3c190906d16f834ffd63503059e38d9b16f47f85a27b8f1",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-4.jpg",
+      "bytes": 357117,
+      "sha256": "9a6fd0d0982bb2b726e3194fba102438bf56b27599b9c578de9a41d6f0c04c45",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-5.jpg",
+      "bytes": 303664,
+      "sha256": "f4e268282d0f0e41715d9c0e0cdf2e20e33bba42d52b1f3d44349687957fd22d",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-6.jpg",
+      "bytes": 204566,
+      "sha256": "0b0fb5a9213367fe940a60b194c68f9b76a8115702d7805c30f700ffc37e172a",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-7.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-7.jpg",
+      "bytes": 379345,
+      "sha256": "f14f45258714ab802c85b7858411d2e776ed332bfe82fefad6776dcecc5e9970",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-8.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-8.jpg",
+      "bytes": 367269,
+      "sha256": "74e5704b529c9c4f44d6445040b2a1cf5e2bb9251a621280f640b07f98a59e49",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1705-9.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1705-9.jpg",
+      "bytes": 350746,
+      "sha256": "b6d9613c43f0663e236ac9a4d6348b9773bf77bf27a2b02dd5fe93aff132267e",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-1.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-1.jpg",
+      "bytes": 465419,
+      "sha256": "cd882796f125f92032f781cf55ddfa863bfc899924caec36cf80c96c20bd1108",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-2.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-2.jpg",
+      "bytes": 483607,
+      "sha256": "a1c247e12f9d651137d2e1d6c4ad69e1196ddd4745959741f9a8ecd1f9e0f929",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-3.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-3.jpg",
+      "bytes": 380375,
+      "sha256": "f7734eb7718dae1737fe7ecf086d4c5188ae799a56e76593b6c6691c17740934",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-4.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-4.jpg",
+      "bytes": 483515,
+      "sha256": "5a704d9cf4c91c7ae73fce8a1599795f66b98b9c135b62b89d1c82f6de8db02b",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-5.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-5.jpg",
+      "bytes": 229904,
+      "sha256": "5a0948a2cc6b6856045662128d15aea0d1a1fada6d3fc77a519e136774273f8c",
+      "content_type": "image/jpeg"
+    },
+    "images/live/thumbs/live-20261223-1725-6.jpg": {
+      "url": "https://qdzxkjs.top/images/live/thumbs/live-20261223-1725-6.jpg",
+      "bytes": 236386,
+      "sha256": "0224efbe42e2e62a9fc8fa94d8a19870469af3acb62e56cc0e2e2fd6605ff220",
+      "content_type": "image/jpeg"
+    },
+    "images/luojunlin-avatar.jpg": {
+      "url": "https://qdzxkjs.top/images/luojunlin-avatar.jpg?v=2",
+      "bytes": 33364,
+      "sha256": "fa439601d9b7e751618b916f7ebf30bedd1122e174e00d0fd666148805259356",
+      "content_type": "image/jpeg"
+    },
+    "images/member-group-1.jpg": {
+      "url": "https://qdzxkjs.top/images/member-group-1.jpg",
+      "bytes": 9805,
+      "sha256": "37400551da3293c4687d3eb42fb5c603cfe51dbf0314e2ca259abeb733aeb5be",
+      "content_type": "image/jpeg"
+    },
+    "images/member-group-10.jpg": {
+      "url": "https://qdzxkjs.top/images/member-group-10.jpg",
+      "bytes": 22498,
+      "sha256": "36901792939529cf16998e09b73e080189ffd97feae571b1c7ea98699e5710f7",
+      "content_type": "image/jpeg"
+    },
+    "images/member-group-8.jpg": {
+      "url": "https://qdzxkjs.top/images/member-group-8.jpg",
+      "bytes": 61159,
+      "sha256": "67dadef1164bcfa9b5a8dafab70aa662a136440940e83c44567258daf1e1a3f8",
+      "content_type": "image/jpeg"
+    },
+    "images/qr-1.jpg": {
+      "url": "https://qdzxkjs.top/images/qr-1.jpg",
+      "bytes": 76101,
+      "sha256": "07e003c93da348b89876250720541269ca2d681d25bb4c3cf51c155aac22096b",
+      "content_type": "image/jpeg"
+    },
+    "images/qr-2.jpg": {
+      "url": "https://qdzxkjs.top/images/qr-2.jpg",
+      "bytes": 85703,
+      "sha256": "da3d26feb00b317f54d07046968081d101c37347a433516d729d1964ed3221e8",
+      "content_type": "image/jpeg"
+    },
+    "images/qr-3.jpg": {
+      "url": "https://qdzxkjs.top/images/qr-3.jpg",
+      "bytes": 63400,
+      "sha256": "9c9c05903b5750af9b623efc1af06ae5c2f1ed88fb8652d421a5da052a48b9c3",
+      "content_type": "image/jpeg"
+    },
+    "images/qr-4.jpg": {
+      "url": "https://qdzxkjs.top/images/qr-4.jpg",
+      "bytes": 82569,
+      "sha256": "39edf47dea81959f34ad1ad528f5bfaedbe879aa3d4321e7a3297ba9438ca93a",
+      "content_type": "image/jpeg"
+    },
+    "images/school-logo.svg": {
+      "url": "https://qdzxkjs.top/images/school-logo.svg",
+      "bytes": 92559,
+      "sha256": "f9c0e5ad7a218dedd8fbf31d4dd4ab7c6403826c336e3b87e9ab95e96093063a",
+      "content_type": "image/svg+xml"
+    },
+    "images/share-cover.jpg": {
+      "url": "https://qdzxkjs.top/images/share-cover.jpg?v=2",
+      "bytes": 103865,
+      "sha256": "9ebf5ba148816100bba148c209b303a87f618ea98f848018410d7f1fe7ad391b",
+      "content_type": "image/jpeg"
+    },
+    "index.html": {
+      "url": "https://qdzxkjs.top/",
+      "bytes": 23577,
+      "sha256": "003b9c6eafb5ea0fcc273ac47e67a9a26f79094ad067f9ef02e045b94d803293",
+      "content_type": "text/html"
+    },
+    "join.html": {
+      "url": "https://qdzxkjs.top/join.html",
+      "bytes": 16814,
+      "sha256": "c1c9591d70dc50732a0c14028e6de52fd8e378275b735f47c8c96a80798685f3",
+      "content_type": "text/html"
+    },
+    "live-data.js": {
+      "url": "https://qdzxkjs.top/live-data.js?v=99",
+      "bytes": 5368,
+      "sha256": "b80920d8ae34371a89234b37fa404ac239028399002bb3545d123f1c8b82548b",
+      "content_type": "text/javascript"
+    },
+    "live.html": {
+      "url": "https://qdzxkjs.top/live.html",
+      "bytes": 11422,
+      "sha256": "7b08b03a674fa98cd7c019de9e7172d90aafe0896e6f7092d120ed6caa9f8646",
+      "content_type": "text/html"
+    },
+    "live.js": {
+      "url": "https://qdzxkjs.top/live.js?v=90",
+      "bytes": 28158,
+      "sha256": "15efffa929054c63c5580940ba6f52c7ea09f847be7dddd7634a8a122fffaff2",
+      "content_type": "text/javascript"
+    },
+    "news.html": {
+      "url": "https://qdzxkjs.top/news.html",
+      "bytes": 20227,
+      "sha256": "2429f003c38a58a8ab564dcd97b47571db46e1b1e46520885ddbc06af501d731",
+      "content_type": "text/html"
+    },
+    "robots.txt": {
+      "url": "https://qdzxkjs.top/robots.txt",
+      "bytes": 166,
+      "sha256": "918d0914540129fa1edec79285bf196ab5da66070fc400eb3db9d811fc76d96e",
+      "content_type": "text/plain"
+    },
+    "script.js": {
+      "url": "https://qdzxkjs.top/script.js?v=84",
+      "bytes": 147645,
+      "sha256": "a3f32b439f2c0c29648be74a29ad22212a12b9366a4e267a1dd8cdc745c14fa5",
+      "content_type": "text/javascript"
+    },
+    "sitemap.xml": {
+      "url": "https://qdzxkjs.top/sitemap.xml",
+      "bytes": 746,
+      "sha256": "554419f9f6f712dfe43c0868381db8986f8fd42d12a0b040dbe1f856eb2e51da",
+      "content_type": "application/xml"
+    },
+    "style.css": {
+      "url": "https://qdzxkjs.top/style.css?v=94",
+      "bytes": 108252,
+      "sha256": "1f9da14391d56abf13e19a2412dbd0c9436d3b6e7b5ce957718dcdaf77cd1838",
+      "content_type": "text/css"
+    }
+  },
+  "not_found_upstream": [
+    "images/live/01.jpg",
+    "images/live/thumbs/01.jpg",
+    "images/member-group-2.jpg",
+    "images/member-group-3.jpg",
+    "images/member-group-4.jpg",
+    "images/member-group-5.jpg",
+    "images/member-group-6.jpg",
+    "images/member-group-7.jpg",
+    "images/member-group-9.jpg"
+  ]
+}

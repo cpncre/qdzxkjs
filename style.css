@@ -3707,6 +3707,87 @@ body::after {
   color: var(--text-muted);
 }
 
+/* ===== 信息公开栏：招新录取名单 ===== */
+.public-card {
+  margin-top: 22px;
+}
+
+.public-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.public-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  border-radius: 14px;
+  transition: border-color .25s ease, background .25s ease;
+}
+
+.public-item:hover {
+  background: rgba(0, 212, 255, 0.06);
+  border-color: rgba(0, 212, 255, 0.4);
+}
+
+.public-avatar {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #04121c;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.28);
+}
+
+.public-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.public-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.public-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.public-status {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4ade80;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  white-space: nowrap;
+}
+
+.public-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
 .news-tips {
   padding-top: 8px;
   padding-bottom: 90px;
@@ -3822,6 +3903,29 @@ body::after {
   .notice-actions .btn {
     width: 100%;
     max-width: 280px;
+  }
+  .public-card {
+    margin-top: 16px;
+  }
+  .public-item {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .public-avatar {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+  .public-name {
+    font-size: 15px;
+  }
+  .public-status {
+    font-size: 11.5px;
+    padding: 3px 9px;
+  }
+  .public-note {
+    text-align: left;
   }
   .news-tips {
     padding-bottom: 70px;
@@ -4755,13 +4859,21 @@ html.live-lightbox-open body {
   font-size: 12.5px;
   line-height: 1.8;
 }
+/* 站内子页链接：用亮青色 + 下划线突出可点击（字号字体保持与页脚一致） */
 .footer-site-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: #35d6ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 212, 255, 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease, text-shadow 0.2s ease;
 }
-.footer-site-links a:hover {
-  color: var(--text-primary);
+.footer-site-links a:hover,
+.footer-site-links a:focus-visible {
+  color: #b3efff;
+  text-decoration-color: #b3efff;
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.6);
 }
 @media (max-width: 640px) {
   .footer-site-links {
